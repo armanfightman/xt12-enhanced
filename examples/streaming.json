@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "connections": [
+    {"id": "primary", "name": "Lab tunnel", "slot": "wgc1", "enabled": true}
+  ],
+  "groups": [
+    {"id": "media", "name": "Video", "domains": ["cdn.example", "video.example"]}
+  ],
+  "devices": [
+    {"id": "screens", "name": "Displays", "addresses": ["10.77.0.2", "10.77.0.3"]}
+  ],
+  "rules": [
+    {"id": "store", "priority": 10, "enabled": true, "source": "@screens", "target": "shop.video.example", "via": "wan", "fallback": "wan"},
+    {"id": "stream", "priority": 20, "enabled": true, "source": "@screens", "target": "@media", "via": "primary", "backup": "wgc2", "fallback": "block"}
+  ]
+}

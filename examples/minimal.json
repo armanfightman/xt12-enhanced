@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "groups": [],
+  "rules": [
+    {
+      "id": "video",
+      "priority": 10,
+      "enabled": true,
+      "target": "video.example",
+      "via": "wgc1",
+      "fallback": "block"
+    }
+  ]
+}

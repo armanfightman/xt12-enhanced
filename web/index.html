@@ -1,0 +1,3452 @@
+<!doctype html>
+<!-- XT12 Enhanced / managed page v1 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <title>XT12 Enhanced</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #262628;
+        --muted: #6b625f;
+        --accent: #a34e32;
+        --terra: #c87558;
+        --wash: #f1ddd3;
+        --paper: #fff;
+        --bg: #faf7f5;
+        --line: #dfd3cd;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :focus-visible {
+        outline: 3px solid var(--terra);
+        outline-offset: 3px;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 242px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--ink);
+        color: #fff;
+        padding: 30px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 38px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 0 10px;
+      }
+      .mark {
+        width: 37px;
+        height: 37px;
+        border: 1px solid #d79a85;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        color: #f1ddd3;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+      }
+      .brand strong,
+      .brand small {
+        display: block;
+      }
+      .brand strong {
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
+      .brand small {
+        font-size: 11px;
+        color: #d4c3bb;
+      }
+      .nav-label {
+        padding: 0 12px;
+        color: #c7b9b4;
+        font-size: 11px;
+        letter-spacing: 0.11em;
+        font-weight: 700;
+      }
+      .nav {
+        display: grid;
+        gap: 4px;
+        margin-top: 12px;
+      }
+      .nav button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        border-radius: 8px;
+        color: #e4d7d2;
+        background: transparent;
+        text-align: left;
+        padding: 12px;
+        font-size: 14px;
+        min-height: 44px;
+      }
+      .nav button:hover,
+      .nav button[aria-current="page"] {
+        background: #4b3b37;
+        color: #fff;
+      }
+      .nav button[aria-current="page"] {
+        box-shadow: inset 3px 0 var(--terra);
+      }
+      .sidebar-foot {
+        margin-top: auto;
+        padding: 0 12px;
+        color: #c7b9b4;
+        font-size: 12px;
+      }
+      .sidebar-foot b {
+        color: #f1ddd3;
+      }
+      .workspace {
+        min-width: 0;
+      }
+      .topbar {
+        min-height: 76px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 5%;
+        background: #fff;
+      }
+      .topbar small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        font-weight: 700;
+      }
+      .topbar strong {
+        font-size: 15px;
+      }
+      .top-actions,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 999px;
+        background: var(--wash);
+        padding: 6px 10px;
+        color: #713d2d;
+        font-weight: 700;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .badge:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      main {
+        max-width: 1230px;
+        margin: auto;
+        padding: 40px 5% 70px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 750;
+        color: var(--accent);
+        margin-bottom: 9px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.13;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.025em;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .lead {
+        color: var(--muted);
+        margin-top: 11px;
+        max-width: 72ch;
+        font-size: 15px;
+      }
+      .page-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 22px;
+        margin-bottom: 26px;
+      }
+      .button,
+      button.action {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 9px 14px;
+        border: 1px solid #cfc0b9;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .button:hover,
+      button.action:hover:not(:disabled) {
+        background: #f8eeea;
+      }
+      .button.primary,
+      button.action.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      .button.primary:hover,
+      button.action.primary:hover:not(:disabled) {
+        background: #493b37;
+      }
+      .button.subtle {
+        border-color: transparent;
+        background: transparent;
+      }
+      .button.danger {
+        color: #8e422d;
+      }
+      .button.compact {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+      .button.file {
+        cursor: pointer;
+      }
+      .notice {
+        display: flex;
+        gap: 12px;
+        align-items: start;
+        padding: 14px 16px;
+        background: #f4e7e1;
+        border-left: 3px solid var(--terra);
+        border-radius: 0 8px 8px 0;
+        margin: 0 0 24px;
+        color: #65483d;
+      }
+      .notice.error {
+        border-color: #9c452f;
+        color: #783c2b;
+      }
+      .notice b {
+        color: #613727;
+      }
+      .notice-icon {
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .notice p {
+        overflow-wrap: anywhere;
+      }
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        margin: 0 0 30px;
+      }
+      .metric {
+        padding: 17px 20px;
+        min-width: 0;
+      }
+      .metric + .metric {
+        border-left: 1px solid var(--line);
+      }
+      .metric-label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        letter-spacing: -0.04em;
+        margin-top: 3px;
+      }
+      .metric small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 13px;
+      }
+      .section-title p,
+      .muted,
+      .hint {
+        color: var(--muted);
+      }
+      .section-title p {
+        font-size: 13px;
+      }
+      .surface {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .list-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(135px, 0.5fr) auto;
+        align-items: center;
+        gap: 20px;
+        padding: 19px 20px;
+      }
+      .list-row + .list-row {
+        border-top: 1px solid var(--line);
+      }
+      .row-main,
+      .row-detail {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .row-main strong,
+      .row-detail strong {
+        display: block;
+      }
+      .row-main small,
+      .row-detail small {
+        display: block;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .row-detail strong {
+        font-size: 13px;
+      }
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .empty {
+        padding: 45px 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .empty strong {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+      .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--terra);
+        margin-right: 7px;
+        vertical-align: middle;
+      }
+      .off {
+        opacity: 0.68;
+      }
+      .attention {
+        display: block;
+        color: #9a432d;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+      .footnote {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 15px;
+        max-width: 85ch;
+      }
+      .content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+        gap: 18px;
+      }
+      .block {
+        padding: 23px;
+      }
+      .block + .block {
+        border-top: 1px solid var(--line);
+      }
+      .block h2 {
+        margin-bottom: 7px;
+      }
+      .block p + p {
+        margin-top: 10px;
+      }
+      .block .actions {
+        margin-top: 16px;
+      }
+      .section-gap {
+        margin-top: 28px;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .stack {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      label.field {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      label.field input,
+      label.field textarea,
+      label.field select {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        border: 1px solid #cbbdb7;
+        border-radius: 8px;
+        background: #fff;
+        min-height: 43px;
+        padding: 10px 11px;
+        font-size: 15px;
+        font-weight: 400;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 125px;
+      }
+      label.field small {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+        line-height: 1.45;
+        margin-top: 5px;
+      }
+      #modal {
+        scroll-padding: 12px 0 88px;
+      }
+      #editor {
+        padding-bottom: 0;
+      }
+      #editor > .actions {
+        position: sticky;
+        bottom: 0;
+        margin-top: 16px;
+        padding: 12px 0 16px;
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+      }
+      #domains {
+        height: 10.7em;
+      }
+      #starters {
+        margin: -4px 0 24px;
+      }
+      #starters .button {
+        border-radius: 999px;
+      }
+      #extras:empty, #listNote:empty {
+        display: none;
+      }
+      #extras, #editorFields .actions {
+        margin: 0;
+        justify-content: flex-start;
+      }
+      #extras {
+        padding: 12px;
+        border-left: 3px solid var(--terra);
+        background: var(--bg);
+        border-radius: 0 8px 8px 0;
+      }
+      #extras .button {
+        margin: 8px 6px 0 0;
+      }
+      #editorFields {
+        grid-auto-columns: minmax(0, 1fr);
+      }
+      #extras .button:disabled {
+        opacity: 1;
+        background: var(--wash);
+        color: var(--accent);
+        cursor: default;
+      }
+      #editorFields .field {
+        min-width: 0;
+      }
+      #sourceSummary {
+        align-self: center;
+        overflow-wrap: anywhere;
+      }
+      #answer {
+        white-space: pre-line;
+      }
+      .result:not(:empty) {
+        border-radius: 8px;
+        padding: 12px;
+        background: #f6eeea;
+        margin-top: 15px;
+        overflow-wrap: anywhere;
+      }
+      .error-text:not(:empty) {
+        color: #963e2a;
+        background: #f6e5df;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 13px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      details p {
+        margin: 8px 0;
+        color: var(--muted);
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .switch input {
+        appearance: none;
+        position: relative;
+        width: 39px;
+        height: 23px;
+        border: 0;
+        border-radius: 20px;
+        background: #cbbcb5;
+        cursor: pointer;
+        margin: 0;
+      }
+      .switch input:before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: white;
+      }
+      .switch input:checked {
+        background: #a65a42;
+      }
+      .switch input:checked:before {
+        left: 19px;
+      }
+      .links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .links span {
+        font-size: 12px;
+        padding: 5px 8px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+      }
+      .setup-steps {
+        display: grid;
+        gap: 20px;
+        margin: 18px 0 0;
+        padding-left: 23px;
+      }
+      .setup-steps li {
+        padding-left: 3px;
+      }
+      .setup-steps li::marker {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .setup-steps p {
+        margin-top: 5px;
+      }
+      .setup-steps .actions {
+        margin-top: 9px;
+      }
+      .divider {
+        height: 1px;
+        background: var(--line);
+        margin: 22px 0;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      dialog {
+        border: 0;
+        border-radius: 14px;
+        background: white;
+        color: var(--ink);
+        padding: 0;
+        width: min(620px, calc(100% - 24px));
+        max-height: calc(100% - 32px);
+        box-shadow: 0 22px 80px #26262840;
+      }
+      dialog::backdrop {
+        background: #262628a8;
+      }
+      dialog form {
+        padding: 26px;
+      }
+      dialog h2 {
+        font-size: 23px;
+      }
+      dialog .actions {
+        justify-content: flex-end;
+        margin-top: 22px;
+      }
+      .modal-lead {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 5px;
+      }
+      .import-options {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .import-options label {
+        margin: 0;
+      }
+      .checkline {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .checkline input {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+      }
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sidebar {
+          min-width: 0;
+          padding: 14px 4% 0;
+          gap: 14px;
+        }
+        .sidebar > div {
+          min-width: 0;
+        }
+        .brand {
+          padding: 0;
+        }
+        .sidebar-foot,
+        .nav-label {
+          display: none;
+        }
+        .nav {
+          display: flex;
+          overflow-x: auto;
+          gap: 4px;
+          margin: 0 -4%;
+          padding: 0 4%;
+          scrollbar-width: thin;
+        }
+        .nav button {
+          white-space: nowrap;
+          border-radius: 7px 7px 0 0;
+          padding: 10px;
+        }
+        .nav button[aria-current="page"] {
+          box-shadow: inset 0 -3px var(--terra);
+        }
+        .nav-icon {
+          display: none;
+        }
+        .topbar {
+          min-height: 64px;
+        }
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 580px) {
+        main {
+          padding-top: 27px;
+        }
+        .topbar {
+          align-items: flex-start;
+        }
+        .topbar small {
+          font-size: 10px;
+        }
+        .top-actions {
+          justify-content: flex-end;
+        }
+        .top-actions .button {
+          font-size: 12px;
+          min-height: 38px;
+          padding: 7px 9px;
+        }
+        .page-head {
+          align-items: start;
+          flex-direction: column;
+          gap: 17px;
+        }
+        .page-head .primary {
+          width: 100%;
+        }
+        .overview {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .metric {
+          padding: 12px 10px;
+        }
+        .metric strong {
+          font-size: 19px;
+        }
+        .metric-label,
+        .metric small {
+          font-size: 11px;
+        }
+        .list-row {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 10px 12px;
+          padding: 16px;
+        }
+        .row-detail {
+          grid-column: 1/-1;
+          grid-row: 2;
+        }
+        .row-actions {
+          grid-column: 1/-1;
+          grid-row: 3;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+        }
+        .wide {
+          grid-column: auto;
+        }
+        .block {
+          padding: 18px;
+        }
+        dialog form {
+          padding: 20px;
+        }
+        .badge {
+          font-size: 11px;
+        }
+        .topbar strong {
+          font-size: 13px;
+        }
+      }
+      .nav svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: #e5b29f;
+      }
+      .nav .short {
+        display: none;
+      }
+      .topbar {
+        min-height: 64px;
+      }
+      .topbar strong {
+        font-size: 14px;
+      }
+      .topbar small {
+        font-weight: 500;
+        letter-spacing: 0;
+        font-size: 12px;
+      }
+      #overview {
+        margin-bottom: 28px;
+      }
+      .metric {
+        padding: 14px 20px;
+      }
+      .metric small {
+        line-height: 1.3;
+      }
+      #profileText.concealed {
+        color: transparent;
+        caret-color: var(--ink);
+        -webkit-text-security: disc;
+        text-shadow: 0 0 9px var(--ink);
+      }
+      #profileText.concealed::selection {
+        color: transparent;
+        background: var(--wash);
+      }
+      @media (max-width: 900px) {
+        .nav {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          overflow: visible;
+          padding: 0;
+          gap: 0;
+        }
+        .nav button {
+          flex-direction: column;
+          justify-content: center;
+          gap: 5px;
+          font-size: 12px;
+          padding: 8px 0;
+        }
+        .nav .short {
+          display: inline;
+        }
+        .nav .long {
+          display: none;
+        }
+        .nav svg {
+          width: 19px;
+          height: 19px;
+        }
+        .topbar {
+          padding: 12px 4%;
+          align-items: center;
+        }
+        .topbar strong {
+          font-size: 13px;
+        }
+        .top-actions .button {
+          min-height: 42px;
+        }
+        .sidebar {
+          gap: 10px;
+        }
+        .sidebar .mark {
+          width: 32px;
+          height: 32px;
+        }
+        .metric {
+          padding: 12px 9px;
+        }
+      }
+      @media (max-width: 580px) {
+        .nav button {
+          font-size: 11px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .topbar small:not(.connected) {
+          display: none;
+        }
+        .top-actions {
+          flex: 1;
+          gap: 6px;
+        }
+        .top-actions .primary {
+          flex-grow: 1;
+        }
+        .metric small {
+          display: none;
+        }
+        .metric-label {
+          font-size: 11px;
+        }
+        .metric strong {
+          font-size: 18px;
+        }
+        #overview {
+          margin-bottom: 20px;
+        }
+        .notice {
+          font-size: 13px;
+        }
+        main {
+          padding-top: 18px;
+        }
+        .page-head {
+          gap: 10px;
+        }
+      }
+      .native-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 1px;
+        background: var(--line);
+      }
+      .native-grid > * {
+        background: var(--paper);
+        padding: 16px 20px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .native-grid small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+      }
+      .native-grid a:hover, .native-grid a:focus-visible {
+        background: var(--wash);
+        outline-offset: -3px;
+      }
+      .native-grid a strong::after {
+        content: " ↗";
+        color: var(--accent);
+      }
+      #ruleSearch {
+        max-width: 100%;
+        margin: 0 0 12px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">XT</div>
+          <div><strong>XT12 Enhanced</strong><small>Policy lab</small></div>
+        </div>
+        <div>
+          <div class="nav-label">MANAGEMENT</div>
+          <nav class="nav" aria-label="Sections">
+            <button data-tab="network" aria-label="Network overview">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 13H9V20H4Z M15 13H20V20H15Z M9 4H15V9H9Z M12 9V11H6V13 M12 11H18V13"/></svg><span class="long">Network overview</span><span class="short">Network</span>
+            </button>
+            <button data-tab="sites" aria-label="Sites and services" aria-current="page">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 5H21V19H3Z M3 10H21 M7 7.5H8 M11 7.5H12 M7 14H16"/></svg><span class="long">Sites and services</span><span class="short">Sites</span>
+            </button>
+            <button data-tab="connections" aria-label="VPN connections">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 10H19V20H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 14V16"/></svg><span class="long">VPN connections</span><span class="short">VPN</span>
+            </button>
+            <button data-tab="rules" aria-label="Advanced rules">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 6H14L18 10 M14 2L18 6L14 10 M20 17H6 M10 13L6 17L10 21"/></svg><span class="long">Advanced rules</span><span class="short">Rules</span>
+            </button>
+            <button data-tab="test" aria-label="Diagnostics">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19H21 M6 16V10 M12 16V4 M18 16V8"/></svg><span class="long">Diagnostics</span><span class="short">Test</span>
+            </button>
+            <button data-tab="settings" aria-label="Settings">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 6H10 M14 6H20 M4 17H14 M18 17H20 M10 4H14V8H10Z M14 15H18V19H14Z"/></svg><span class="long">Settings</span><span class="short">Settings</span>
+            </button>
+          </nav>
+        </div>
+        <p class="sidebar-foot">
+          <b>Lab build only</b><br />Use synthetic data. Do not deploy on hardware.
+        </p>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div>
+            <strong id="topTitle">Policy draft</strong
+            ><small id="checkTime">No router connection</small>
+          </div>
+          <div class="top-actions">
+            <span class="badge" id="mode">Offline · Lab only</span
+            ><button class="button compact" id="refresh" data-online>Refresh</button
+            ><button class="button primary" id="apply" data-online disabled>Apply changes</button>
+          </div>
+        </header>
+        <main>
+          <div class="notice" id="statusWrap">
+            <span class="notice-icon" aria-hidden="true">●</span>
+            <p id="status" role="status">Loading status…</p>
+          </div>
+          <div id="overview" class="overview" aria-label="Draft summary">
+            <div class="metric">
+              <span class="metric-label">Services</span><strong id="metricGroups">0</strong
+              ><small>grouped by domain</small>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Routes</span><strong id="metricRules">0</strong
+              ><small id="ruleMetricNote">active rules</small>
+            </div>
+            <div class="metric">
+              <span class="metric-label">VPN bindings</span><strong id="metricConnections">0</strong
+              ><small>allowed by policy</small>
+            </div>
+          </div>
+          <section id="networkPanel" hidden>
+            <div class="page-head">
+              <div>
+                <h1>Network overview</h1>
+                <p class="lead" id="networkIntro"></p>
+              </div>
+              <button class="button primary" data-go="test">Check route</button>
+            </div>
+            <div class="content-grid">
+              <div class="surface block">
+                <h2>WireGuard clients</h2>
+                <p id="networkLinks" class="muted small"></p>
+                <div class="actions"><button class="button compact" data-go="connections">View VPNs</button></div>
+              </div>
+              <div class="surface block">
+                <h2>Direct access</h2>
+                <p id="networkRisk" class="muted small"></p>
+                <div class="actions"><button class="button compact" data-go="rules">Review rules</button></div>
+              </div>
+            </div>
+            <div class="section-title section-gap">
+              <div><h2>Device groups</h2><p id="deviceGroupCount"></p></div>
+              <button class="button compact" id="addDeviceGroup">＋ New group</button>
+            </div>
+            <div class="surface" id="deviceGroupRows"></div>
+            <p class="footnote">Rules follow IP addresses. The lab assumes separate DHCP reservations on the main LAN.
+              If a different device receives an address, it inherits the rules. Where groups overlap, the first match in priority order wins.</p>
+            <div class="section-title section-gap">
+              <div><h2>Addresses in rules</h2>
+                <p>Includes members of assigned groups. Merlin tracks connected clients separately.</p></div>
+              <button class="button compact" id="protectDevice">＋ VPN for devices</button>
+            </div>
+            <div class="surface" id="deviceRows"></div>
+            <div class="section-title section-gap">
+              <div><h2>Merlin control panel</h2><p id="nativeNote"></p></div>
+            </div>
+            <div class="surface native-grid" id="nativeLinks"></div>
+            <p class="footnote">The channel width of each AiMesh link may differ from the access point setting.
+              Link width is unknown without readings from the corresponding node.</p>
+          </section>
+          <section id="sitesPanel">
+            <div class="page-head">
+              <div>
+                <h1>Sites and services</h1>
+                <p class="lead">
+                  Choose a service and a VPN connection. Create device groups in Network overview.
+                </p>
+              </div>
+              <button id="addSite" class="button primary">＋ &nbsp;New service</button>
+            </div>
+            <div class="actions" id="starters">
+              <span class="muted small">Presets</span>
+            </div>
+            <div class="section-title">
+              <div><h2>My services</h2></div>
+              <span class="muted small" id="siteCount"></span>
+            </div>
+            <div class="surface" id="siteRows"></div>
+            <p class="footnote">
+              Domain rules include subdomains. Other sites may share the same IP address.
+              DNS settings and IPv6 can affect routing.
+              <button class="button subtle compact" data-go="settings">Review limitations →</button>
+            </p>
+          </section>
+          <section id="connectionsPanel" hidden>
+            <div class="page-head">
+              <div>
+                <h1>VPN connections</h1>
+                <p class="lead">Policies refer to WireGuard client slots managed separately by Merlin.</p>
+              </div>
+              <button id="addConnection" class="button primary">＋ &nbsp;Bind client</button>
+            </div>
+            <div class="surface block">
+              <h2>How bindings work</h2>
+              <ol class="setup-steps">
+                <li>
+                  <strong>Check a .conf file or QR code</strong>
+                  <p class="muted small" id="profileNote">Use a synthetic profile only. The browser checks the format locally without creating a connection.</p>
+                  <div class="actions"><button class="button compact" id="openProfile">Check profile</button></div>
+                </li>
+                <li>
+                  <strong>Merlin manages the client</strong>
+                  <p class="muted small">The lab models existing WireGuard slots. A disabled slot can still contain settings. This panel cannot install profiles or start clients. AmneziaWG and VLESS are unsupported here.</p>
+                  <div class="actions"><a class="button compact" id="openMerlin" hidden>View WireGuard in Merlin ↗</a></div>
+                  <p class="muted small" id="merlinNote"></p>
+                </li>
+                <li>
+                  <strong>Name a slot in the draft</strong>
+                  <p class="muted small">A binding gives a slot a name for use in rules. It leaves the profile and client settings in Merlin unchanged. Assign a service and check the draft route.</p>
+                  <div class="actions"><button class="button compact" id="refreshLinks" data-online>Refresh status</button><button class="button compact" data-go="sites">Services</button><button class="button compact" data-go="test">Diagnostics</button></div>
+                </li>
+              </ol>
+              <details>
+                <summary>Which profiles are supported?</summary>
+                <p class="small">Merlin manages standard WireGuard clients. AmneziaWG profiles use extra fields. Do not remove those fields or treat the profile as a standard WireGuard file.</p>
+                <p class="small">This panel cannot establish VLESS connections. Keep all real profiles, links and keys out of this lab.</p>
+              </details>
+            </div>
+            <div class="section-title section-gap">
+              <div>
+                <h2>Bindings</h2>
+                <p>Up to five WireGuard clients</p>
+              </div>
+              <span class="muted small" id="connectionCount"></span>
+            </div>
+            <div class="surface" id="connectionRows"></div>
+            <div class="section-gap surface block">
+              <h2>Client status</h2>
+              <p class="muted small" id="linksNote"></p>
+              <div id="links" class="links section-gap"></div>
+              <p class="footnote">Binding permissions apply only to policy rules. Routes and recent handshakes do not prove delivery. TCP reachability alone cannot confirm data transfer or site availability.</p>
+            </div>
+          </section>
+          <section id="rulesPanel" hidden>
+            <div class="page-head">
+              <div>
+                <h1>Advanced rules</h1>
+                <p class="lead">
+                  Lower numbers take precedence. Each enabled rule counts as one condition,
+                  or one per IPv4 address for a device group.
+                </p>
+              </div>
+              <button id="addRule" class="button primary">＋ &nbsp;Add rule</button>
+            </div>
+            <div class="section-title">
+              <div>
+                <h2>Evaluation order</h2>
+                <p>Shared CDN address overlaps are invisible here</p>
+              </div>
+              <span class="muted small" id="ruleCount"></span>
+            </div>
+            <input id="ruleSearch" type="search" placeholder="Domain, device, VPN or rule number"
+              maxlength="254" aria-label="Search rules" autocomplete="off" />
+            <p class="footnote" id="groupTip" hidden></p>
+            <div class="surface" id="ruleRows"></div>
+            <p class="footnote" id="searchResult" role="status"></p>
+          </section>
+          <section id="testPanel" hidden>
+            <div class="page-head">
+              <div>
+                <h1>Route diagnostics</h1>
+                <p class="lead">
+                  Compare the draft result with the applied route. Neither check sends test traffic or verifies site availability.
+                </p>
+              </div>
+            </div>
+            <div class="content-grid">
+              <form class="surface block" id="diagnostic">
+                <h2>Check draft</h2>
+                <p class="muted small">
+                  Leave the device address blank to see the general route and exceptions.
+                </p>
+                <div class="stack">
+                  <label class="field"
+                    >Domain or IPv4 address<input
+                      id="query"
+                      placeholder="video.example"
+                      maxlength="254"
+                      required /></label
+                  ><label class="field"
+                    >Device IPv4 address <span class="muted">· optional</span
+                    ><input id="client" placeholder="General rule and exceptions" maxlength="15"
+                  /></label>
+                  <div><button class="button primary">Check rule</button></div>
+                </div>
+                <p id="answer" class="result" role="status"></p>
+                <p class="footnote">For domains, this check matches names against rules. It cannot verify DNS or protection. Caching, shared addresses and established connections can change the outcome. An applied route lookup requires a device and a public IPv4 address.</p>
+              </form>
+              <form class="surface block" id="routeForm" data-online>
+                <h2>Applied route</h2>
+                <p class="muted small">
+                  Inspect the routing table and saved policy without sending packets. This lookup ignores the draft.
+                </p>
+                <div class="stack">
+                  <label class="field"
+                    >Device IPv4 address<input
+                      id="routeSource"
+                      inputmode="decimal"
+                      maxlength="15"
+                      placeholder="10.77.0.2"
+                      required /></label
+                  ><label class="field"
+                    >Public destination IPv4 address<input
+                      id="routeTarget"
+                      inputmode="decimal"
+                      maxlength="15"
+                      placeholder="Public IPv4 address"
+                      required
+                  /></label>
+                  <div><button id="route" class="button" disabled>Check route</button></div>
+                </div>
+                <p id="routeAnswer" class="result" role="status"></p>
+              </form>
+            </div>
+          </section>
+          <section id="settingsPanel" hidden>
+            <div class="page-head">
+              <div>
+                <h1>Settings and recovery</h1>
+                <p class="lead">Save a policy backup or restore the previously verified configuration in the lab.</p>
+              </div>
+            </div>
+            <div class="content-grid">
+              <div class="surface">
+                <div class="block">
+                  <h2>Policy file</h2>
+                  <p class="muted small">
+                    JSON includes rules, groups, names and device addresses. It excludes
+                    VPN keys and imported profiles.
+                  </p>
+                  <div class="actions">
+                    <button class="button" id="import">Import JSON</button
+                    ><input id="file" type="file" accept=".json,application/json" hidden /><button
+                      class="button"
+                      id="export"
+                    >
+                      Export JSON
+                    </button>
+                  </div>
+                  <p class="footnote" id="budget"></p>
+                  <p class="footnote" id="dnsMode" hidden>This draft enables experimental DNS checks for domain rules.
+                    These checks require a separate local DNS server and have not been tested on XT12 hardware.</p>
+                </div>
+                <div class="block" data-online>
+                  <h2>Status and recovery</h2>
+                  <p class="muted small" id="verification"></p>
+                  <div class="actions">
+                    <button class="button" id="rollback" disabled>Restore previous policy</button>
+                  </div>
+                </div>
+              </div>
+              <div class="surface block">
+                <h2>Important limitations</h2>
+                <p class="muted small">
+                  Domain rules rely on router DNS. External DNS, DoH, DoT, cached results, shared CDN addresses
+                  or full address sets can allow traffic to leave via WAN.
+                </p>
+                <p class="muted small">
+                  Learned addresses are shared across clients. A lookup by one client can affect another
+                  client reaching the same destination. A source address limits the scope of a rule.
+                </p>
+                <p class="muted small">
+                  After an address leaves a domain set, DNS history may block WAN access
+                  for up to four hours from the time of recording. Lower numbers take precedence.
+                  The * target covers public IPv4 destinations for a device, subject to earlier exceptions.
+                  IPv6 is outside this protection. The lab assumes IPv6 is off. Hardware behavior remains unverified.
+                </p>
+                <details>
+                  <summary>How backup routes work</summary>
+                  <p class="small">
+                    A rule with blocking fallback can specify a backup. The backup needs routes and a recent handshake.
+                    If TCP monitoring is enabled, the backup must pass that check too.
+                    When the primary goes silent but retains its routes, only an eligible backup can replace it.
+                    Without TCP monitoring, silence alone does not trigger a switch. The monitor tries two
+                    approved addresses and counts a successful connection to either as a pass.
+                    This test does not verify data transfer or site availability.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </section>
+          <div class="section-gap actions">
+            <span id="draftState" class="muted small"></span
+            ><button class="button subtle compact" id="undo" hidden>Discard changes</button>
+          </div>
+        </main>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="title">
+      <form id="editor">
+        <h2 id="title"></h2>
+        <p class="modal-lead" id="editorLead"></p>
+        <div id="editorFields" class="stack"></div>
+        <p id="issue" class="error-text" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="button" id="cancel">Cancel</button
+          ><button class="button primary" type="submit">Save to draft</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="profileModal" aria-labelledby="profileTitle">
+      <form id="profileForm">
+        <h2 id="profileTitle">VPN profile check</h2>
+        <p class="modal-lead">
+          The browser checks profiles locally. The extension neither sends them nor stores them in rules.
+          Merlin manages connections separately.
+        </p>
+        <div class="stack">
+          <div class="import-options">
+            <label class="button file"
+              >Choose .conf<input id="profileFile" type="file" accept=".conf,text/plain" hidden /></label
+            ><label class="button file"
+              >QR from image<input id="qrFile" type="file" accept="image/png,image/jpeg" hidden /></label
+            ><label id="cameraOption" hidden class="button file"
+              >Scan QR code<input id="qrCamera" type="file" accept="image/*" capture="environment" hidden
+            /></label>
+          </div>
+          <p id="qrAvailability" class="muted small"></p>
+          <label class="checkline"><input id="retainQR" type="checkbox" /> Keep decoded QR text in this field temporarily for inspection</label>
+          <label class="field"
+            >Profile text or vless:// link<textarea
+              id="profileText"
+              class="concealed"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="32768"
+              placeholder="Paste synthetic data for a local check"
+            ></textarea
+            ><small
+              >Test data only. If you opt in, QR text stays visible until this dialog closes. Checking pasted text clears the field.</small
+            ></label
+          ><label><input id="reveal" type="checkbox" /> Show pasted text and keys</label>
+          <div><button type="submit" class="button">Check locally</button></div>
+        </div>
+        <div id="profileResult" class="result" role="status"></div>
+        <div class="actions">
+          <button type="button" class="button primary" id="bindProfile" hidden>
+            Bind an existing client</button
+          ><button type="button" class="button" id="closeProfile">Close</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="vendor/qr.js"></script>
+    <script src="policy.js"></script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        node = (tag, text) => {
+          const e = document.createElement(tag);
+          e.textContent = text;
+          return e;
+        },
+        clone = (x) => JSON.parse(JSON.stringify(x));
+      const online = location.protocol !== "file:";
+      // Static ASP shares the origin with other add-ons. No profile input,
+      // private status or mutating requests are allowed in this context.
+      const privatePanel = location.protocol === "https:" && location.hostname === "127.0.0.1" &&
+          location.pathname === "/",
+        publicPanel = online && !privatePanel,
+        secureProfile = !online || (privatePanel && window.isSecureContext);
+      let profileSeq = 0,
+        retainedQR = false,
+        staleTimer = 0,
+        uncertain = false;
+      const seed = {
+        version: 1,
+        groups: [{ id: "media", name: "Video and media", domains: ["video.example", "cdn.example"] }],
+        connections: [{ id: "vpn1", name: "Lab WireGuard", slot: "wgc1", enabled: true }],
+        rules: [
+          {
+            id: "direct",
+            priority: 10,
+            enabled: true,
+            target: "shop.video.example",
+            via: "wan",
+            fallback: "wan",
+          },
+          { id: "stream", priority: 20, enabled: true, target: "@media", via: "vpn1", fallback: "block" },
+          {
+            id: "library",
+            priority: 30,
+            enabled: false,
+            target: "archive.example",
+            via: "wgc2",
+            fallback: "block",
+          },
+        ],
+      };
+      let saved = online ? { version: 1, groups: [], rules: [] } : validate(clone(seed)),
+        draft = clone(saved),
+        info = null,
+        tab = publicPanel ? "network" : "sites",
+        editing = -1,
+        editorKind = "",
+        busy = false;
+      const same = () => json(saved) === json(draft),
+        connections = () => draft.connections || [];
+      function status(msg, bad = false) {
+        $("status").textContent = msg;
+        $("statusWrap").classList.toggle("error", bad);
+      }
+      function change(c, message = "") {
+        draft = validate(c);
+        $("routeAnswer").textContent = "";
+        render();
+        status(
+          message ||
+            (same()
+              ? "No changes."
+              : !online
+                ? "Draft changed. Use Settings → Export JSON to keep a copy before closing this page."
+                : "You have unapplied changes. Review your draft before applying it."),
+        );
+      }
+      const viaName = (v, c = draft) =>
+        v === "wan"
+          ? "Direct internet (WAN)"
+          : (c.connections || []).find((p) => p.id === v)?.name ||
+            (isSlot(v) ? "WireGuard " + v.slice(-1) : v);
+      const slotFor = (v, c = draft) => resolveSlot(v, c.connections || []);
+      const targets = (r, c = draft) => c.groups.find((g) => "@" + g.id === r.target)?.domains || [r.target];
+      const devices = () => draft.devices || [];
+      const sourceName = (r) => {
+        const group = deviceGroup(draft, r.source);
+        return group ? group.name + " " + r.source : r.source || "All devices";
+      };
+      const ipValue = (s) => s.split(".").reduce((n, v) => n * 256 + Number(v), 0);
+      function contains(parent, value) {
+        if (parent === "*" || parent === value) return true;
+        if (dnsName(parent)) return dnsName(value) && value.endsWith("." + parent);
+        if (!address(parent) || !address(value)) return false;
+        const [a, p = 32] = parent.split("/"),
+          [b, q = 32] = value.split("/");
+        return Number(p) <= Number(q) && ipValue(b) >= ipValue(a) && ipValue(b) < ipValue(a) + 2 ** (32 - p);
+      }
+      function conflicts(rules = draft.rules) {
+        const active = rules.filter((r) => r.enabled),
+          clients = new Map(active.map((r) => [r, sources(draft, r)])),
+          result = new Map(),
+          coverage = new Map();
+        for (const r of active) {
+          // Earlier rules can cover different members or different names
+          // of the same group. Only count a target when fully contained.
+          const remaining = new Map(clients.get(r).map((ip) => [ip, new Set(targets(r))])),
+            blockers = [];
+          let partial = null;
+          for (const h of active) {
+            if (h.priority >= r.priority) break;
+            if (h.source && r.source && !clients.get(h).some((ip) => remaining.has(ip))) continue;
+            const key = JSON.stringify([h.target, r.target]);
+            let overlap = coverage.get(key);
+            if (!overlap) {
+              const left = targets(h),
+                right = targets(r),
+                covered = right.filter((t) => left.some((n) => contains(n, t))),
+                any = covered.length || right.some((t) => left.some((n) => contains(t, n)));
+              overlap = { covered, any };
+              coverage.set(key, overlap);
+            }
+            if (!overlap.any) continue;
+            if (overlap.covered.length && (!h.source || r.source)) {
+              let changed = false;
+              for (const [ip, names] of remaining) {
+                if (h.source && !clients.get(h).includes(ip)) continue;
+                for (const name of overlap.covered) if (names.delete(name)) changed = true;
+                if (!names.size) remaining.delete(ip);
+              }
+              if (changed) blockers.push(h.id);
+              if (!remaining.size) {
+                result.set(r.id, { id: blockers.join(", "), fully: true });
+                break;
+              }
+            }
+            if (!partial) partial = { id: h.id, fully: false };
+          }
+          if (partial && !result.has(r.id)) result.set(r.id, partial);
+        }
+        return result;
+      }
+      function button(text, label, action, cls = "") {
+        const b = node("button", text);
+        b.type = "button";
+        b.className = "button compact " + cls;
+        if (label) b.setAttribute("aria-label", label);
+        b.onclick = action;
+        return b;
+      }
+      function empty(container, title, desc) {
+        const e = node("div", "");
+        e.className = "empty";
+        e.append(node("strong", title), node("span", desc));
+        container.append(e);
+      }
+      function row(main, detail, actions, off = false) {
+        const e = node("div", "");
+        e.className = "list-row" + (off ? " off" : "");
+        const m = node("div", "");
+        m.className = "row-main";
+        m.append(...main);
+        const d = node("div", "");
+        d.className = "row-detail";
+        d.append(...detail);
+        const a = node("div", "");
+        a.className = "row-actions";
+        a.append(...actions);
+        e.append(m, d, a);
+        return e;
+      }
+      function toggle(label, value, action) {
+        const wrap = document.createElement("label"),
+          input = document.createElement("input");
+        wrap.className = "switch";
+        input.type = "checkbox";
+        input.checked = value;
+        input.setAttribute("aria-label", label);
+        input.onchange = () => {
+          try {
+            action(input.checked);
+          } catch (e) {
+            input.checked = value;
+            status(e.message, true);
+          }
+        };
+        wrap.append(input);
+        return wrap;
+      }
+      // Only a verified native ASP may navigate within the router origin.
+      // The desktop console never guesses a router URL or proxies the web UI.
+      const nativePages = [
+        ["Clients and DHCP", "Device addresses and DHCP leases", "Main_DHCPStatus_Content.asp"],
+        ["AiMesh", "Topology, parent nodes and backhaul", "AiMesh.asp"],
+        ["Wi-Fi", "Bands, channels and channel widths", "Advanced_Wireless_Content.asp"],
+        ["Wireless log", "Active channels and link details", "Main_WStatus_Content.asp"],
+        ["Internet (WAN)", "Uplink status", "Advanced_WAN_Content.asp"],
+        ["Local network (LAN)", "Router address and subnet mask", "Advanced_LAN_Content.asp"],
+        ["System", "CPU, memory and resources", "Tools_Sysinfo.asp"],
+        ["Diagnostics", "Merlin network tools", "Main_Analysis_Content.asp"],
+        ["Event log", "System messages", "Main_LogStatus_Content.asp"],
+        ["Traffic", "Current throughput and load", "Main_TrafficMonitor_realtime.asp"],
+        ["WireGuard clients", "Client settings and status", "Advanced_WireguardClient_Content.asp"],
+        ["Backup", "Merlin settings and recovery", "Advanced_SettingBackup_Content.asp"],
+      ];
+      const verifiedSnapshot = () => info && !uncertain && fresh(info) && info.verified && !info.error;
+      const nativeAvailable = () => publicPanel && verifiedSnapshot() && location.protocol === "https:" &&
+        /^\/user(?:[1-9]|1\d|20)\.asp$/.test(location.pathname);
+      function linkSummary(l) {
+        if (!l) return "No slot data";
+        const probe = {
+          up: "at least one TCP target reachable",
+          down: "both TCP targets unreachable",
+          pending: "awaiting TCP confirmation",
+        }[l.probe];
+        return (l.configured ? "Client enabled" : "Client disabled, slot may still be in use") + " · " +
+          (l.routes ? "routes present" : "no routes") + " · " +
+          (l.handshake ? "recent handshake" : "no recent handshake") +
+          (probe ? " · " + probe : " · TCP monitoring off for this slot");
+      }
+      function renderSlotStatus() {
+        if (!$("slot") || !$("slotStatus")) return;
+        const slot = $("slot").value,
+          snapshot = privatePanel && verifiedSnapshot();
+        $("slotStatus").textContent = !slot
+          ? "Bind an existing lab client. A disabled slot can still be in use."
+          : snapshot && info.links[slot]
+            ? "Snapshot at " + new Date(info.time * 1000).toLocaleTimeString("en") + ": " +
+              linkSummary(info.links[slot]) + ". A binding leaves the Merlin client unchanged."
+            : "No recent verified status. A disabled slot may still be in use.";
+      }
+      function renderNetwork() {
+        const verified = verifiedSnapshot(),
+          active = draft.rules.filter((r) => r.enabled),
+          direct = active.filter((r) => r.via === "wan").length,
+          fallback = active.filter((r) => r.via !== "wan" && r.fallback === "wan").length;
+        $("networkIntro").textContent = verified
+          ? "Core " + info.version + " · Checked at " + new Date(info.time * 1000).toLocaleTimeString("en") +
+            (publicPanel ? ". Rule and connection details are hidden." :
+              same() ? ". Draft matches the saved policy." : ". You have unapplied changes.")
+          : "Unverified network status. You can still edit and check your draft.";
+        const links = verified && info.links ? Object.values(info.links).filter((l) => l.configured) : [];
+        $("networkLinks").textContent = publicPanel
+          ? "Merlin tracks client status. Select a connection for each draft rule."
+          : verified
+          ? "Enabled clients · " + links.length + " of 5. With routes · " + links.filter((l) => l.routes).length +
+            ". With recent handshakes · " + links.filter((l) => l.handshake).length + ". Delivery requires a separate check."
+          : "No recent snapshot. Draft names cannot confirm whether clients are running.";
+        $("networkRisk").textContent = "Unmatched traffic uses WAN unless DNS history blocks it. " +
+          "Explicit exceptions · " + direct + ". Rules allowing WAN on VPN failure · " + fallback + ".";
+        const groups = $("deviceGroupRows");
+        groups.replaceChildren();
+        $("deviceGroupCount").textContent = devices().length + " / 48 · Up to 16 addresses per group";
+        if (!devices().length)
+          empty(groups, "No groups yet", "Group addresses to assign the same rules to several devices.");
+        devices().forEach((g, i) => {
+          const refs = draft.rules.filter((r) => r.source === "@" + g.id);
+          groups.append(row(
+            [node("strong", g.name), node("small", "@" + g.id + " · " + g.addresses.join(", "))],
+            [node("strong", refs.length ? "Rules · " + refs.length : "No rules"),
+              ...refs.map((r) => node("small", "#" + r.priority + " · " + r.id + (r.enabled ? "" : " · disabled")))],
+            [button("＋ Rule", "Add rule for group " + g.id, () => editor("rule", -1, "@" + g.id)),
+              button("Edit", "Edit device group " + g.id, () => editor("device", i)),
+              button("Delete", "Delete device group " + g.id, () => remove("device", i), "danger")],
+          ));
+        });
+        const list = $("deviceRows");
+        list.replaceChildren();
+        const addresses = new Map();
+        for (const r of draft.rules) {
+          if (!r.source) continue;
+          for (const ip of sources(draft, r)) {
+            if (!addresses.has(ip)) addresses.set(ip, []);
+            addresses.get(ip).push(r);
+          }
+        }
+        if (!addresses.size)
+          empty(list, "No device addresses yet", "Rules without a source address apply to the entire main LAN.");
+        for (const [ip, all] of addresses) {
+          const rules = all.filter((r) => r.enabled);
+          list.append(row(
+            [node("strong", ip), node("small", "Active rules for this address · " + rules.length)],
+            [node("small", !rules.length ? "All rules for this address are disabled" : rules.some((r) => r.target === "*")
+              ? "Public IPv4 rule with possible exceptions" : "Specific destinations only")],
+            [button("Check", "Check rules for " + ip, () => {
+              $("client").value = ip;
+              $("answer").textContent = "";
+              $("routeSource").value = ip;
+              $("routeAnswer").textContent = "";
+              tab = "test";
+              render();
+              $("query").focus();
+            }), ...(all.length === 1 && all[0].source === ip ? [
+              button("Edit", "Edit device rule for " + ip,
+                () => editor("rule", draft.rules.indexOf(all[0]))),
+              button("Delete", "Delete device rule for " + ip,
+                () => remove("rule", draft.rules.indexOf(all[0])), "danger"),
+            ] : [button("Rules", "Device rules for " + ip, () => {
+              $("ruleSearch").value = ip;
+              tab = "rules";
+              render();
+              filterRules();
+            })])],
+          ));
+        }
+        const native = nativeAvailable();
+        $("nativeNote").textContent = native
+          ? "Links open in a new tab on the same host."
+          : "Navigation reference only. Links require a verified HTTPS session in Merlin.";
+        $("nativeLinks").replaceChildren(...nativePages.map(([title, detail, path]) => {
+          const item = node(native ? "a" : "div", "");
+          if (native) {
+            item.href = "/" + path;
+            item.target = "_blank";
+            item.rel = "noopener";
+          }
+          item.append(node("strong", title), node("small", detail));
+          return item;
+        }));
+      }
+      $("addDeviceGroup").onclick = () => editor("device", -1);
+      $("protectDevice").onclick = () => editor("devices", -1);
+      function filterRules() {
+        const term = $("ruleSearch").value.trim().toLowerCase(), ip = privateIP(term);
+        let count = 0;
+        const rows = $("ruleRows").children;
+        draft.rules.forEach((rule, i) => {
+          const visible = ip ? sources(draft, rule).includes(term) : !term || [
+            rule.id, String(rule.priority), sourceName(rule), ...sources(draft, rule), rule.target,
+            viaName(rule.via), rule.backup && viaName(rule.backup), slotFor(rule.via), slotFor(rule.backup),
+            ...targets(rule), draft.groups.find((g) => "@" + g.id === rule.target)?.name]
+            .some((value) => value?.toLowerCase().includes(term));
+          rows[i].hidden = !visible;
+          if (visible) count++;
+        });
+        $("searchResult").textContent = term
+          ? "Showing " + count + " of " + draft.rules.length + ". Search preserves evaluation order."
+          : "";
+      }
+      $("ruleSearch").oninput = filterRules;
+      let renderedDraft, renderedStatus, renderedFresh;
+      function render() {
+        const tabs = {
+          network: "Network overview",
+          sites: "Sites and services",
+          connections: "VPN connections",
+          rules: "Advanced rules",
+          test: "Diagnostics",
+          settings: "Settings",
+        };
+        for (const k of Object.keys(tabs)) $(k + "Panel").hidden = tab !== k;
+        document
+          .querySelectorAll("[data-tab]")
+          .forEach((b) => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
+        $("topTitle").textContent =
+          online && (!info || uncertain)
+            ? "Status unknown"
+            : !same()
+              ? "Draft modified"
+              : privatePanel
+                ? "Router policy"
+                : "Local draft";
+        $("overview").hidden = tab !== "sites";
+        $("metricGroups").textContent = draft.groups.length;
+        $("metricRules").textContent = draft.rules.filter((r) => r.enabled).length;
+        $("metricConnections").textContent = connections().filter((p) => p.enabled).length;
+        $("siteCount").textContent = draft.groups.length + " / 48";
+        $("connectionCount").textContent = connections().length + " / 5";
+        $("ruleCount").textContent = "Rules " + draft.rules.length + " / 96 · Conditions " + matchCount(draft) + " / " + MATCH_LIMIT;
+        $("draftState").textContent =
+          (online && (!info || uncertain)
+            ? "Saved version unverified"
+            : publicPanel
+              ? "Local browser draft"
+            : same()
+              ? "No changes"
+              : "Unapplied changes") +
+          " · " +
+          bytes(json(draft)) +
+          " / 32768 bytes" + (draft.checkedDNS ? " · DNS checks enabled in draft" : "");
+        $("budget").textContent = "Draft size · " + bytes(json(draft)) + " of 32768 bytes.";
+        $("dnsMode").hidden = !draft.checkedDNS;
+        $("undo").hidden = same();
+        $("apply").disabled = busy || !canWrite(info) || same();
+        $("rollback").disabled = busy || !canWrite(info) || info?.previous !== true;
+        $("route").disabled = busy || !canWrite(info);
+        if (tab === "network") renderNetwork();
+        // A tab switch does not invalidate a large policy or its conflicts.
+        // Draft changes always replace the object. Status expiry is independent.
+        const verified = !!verifiedSnapshot();
+        $("links").hidden = !verified || publicPanel;
+        const native = nativeAvailable();
+        $("openMerlin").hidden = !native;
+        if (native) {
+          $("openMerlin").href = "/Advanced_WireguardClient_Content.asp";
+          $("openMerlin").target = "_blank";
+          $("openMerlin").rel = "noopener";
+        }
+        $("merlinNote").textContent = native
+          ? "Merlin opens its own page in a new tab. The profile is never transferred."
+          : "Merlin manages WireGuard clients separately. This console cannot discover the router address or transfer a profile.";
+        $("linksNote").textContent = publicPanel
+          ? "The shared page cannot access private slot details. Those require the secure console."
+          : verified
+            ? "Snapshot at " + new Date(info.time * 1000).toLocaleTimeString("en") + ". A disabled client may still occupy a slot."
+            : "No recent verified slot data. Only the secure console can refresh private status.";
+        $("refreshLinks").hidden = !online || publicPanel;
+        $("links").replaceChildren(...(verified && !publicPanel ? Object.entries(info.links).map(([slot, l]) =>
+          node("span", "WireGuard " + slot.slice(-1) + ": " + linkSummary(l))) : []));
+        renderSlotStatus();
+        if (renderedDraft !== draft || renderedStatus !== info || renderedFresh !== verified)
+          $("answer").textContent = "";
+        if (renderedDraft === draft && renderedStatus === info && renderedFresh === verified) return;
+        renderedDraft = draft;
+        renderedStatus = info;
+        renderedFresh = verified;
+        const sites = $("siteRows");
+        sites.replaceChildren();
+        if (!draft.groups.length)
+          empty(sites, "No services yet", "Add a group and paste a list of domains.");
+        draft.groups.forEach((g, i) => {
+          const refs = draft.rules.filter((r) => r.target === "@" + g.id),
+            text = refs.length
+              ? refs
+                  .map(
+                    (r) =>
+                      viaName(r.via) + (r.source ? " · " + sourceName(r) : "") + (r.enabled ? "" : " · disabled"),
+                  )
+                  .join(", ")
+              : "No rule assigned";
+          sites.append(
+            row(
+              [
+                node("strong", g.name || g.id),
+                node(
+                  "small",
+                  "Domains · " +
+                    g.domains.length +
+                    " · " +
+                    g.domains.slice(0, 3).join(", ") +
+                    (g.domains.length > 3 ? " …" : ""),
+                ),
+              ],
+              [node("strong", text), node("small", refs.length > 1
+                ? "Rules · " + refs.length
+                : !refs.length ? "Choose a route in the editor" : refs[0].via === "wan"
+                  ? "Direct WAN" : refs[0].backup ? "Backup · " + viaName(refs[0].backup)
+                    : refs[0].fallback === "block" ? "Block on failure" : "Use WAN on failure")],
+              [
+                ...(refs.length === 1 ? [button("Route", "Route for " + (g.name || g.id),
+                  () => editor("rule", draft.rules.indexOf(refs[0])))] : []),
+                button("Edit", "Edit group " + g.id, () => editor("site", i)),
+                button("Delete", "Delete group " + g.id, () => remove("site", i), "danger"),
+              ],
+            ),
+          );
+        });
+        const cs = $("connectionRows");
+        cs.replaceChildren();
+        if (!connections().length)
+          empty(cs, "Add a connection", "Assign a policy name to an existing WireGuard slot in the lab.");
+        connections().forEach((p, i) => {
+          const refs = draft.rules.filter(
+            (r) => r.via === p.id || r.backup === p.id || r.via === p.slot || r.backup === p.slot,
+          );
+          const link = verified && info.links?.[p.slot],
+            desc = link ? linkSummary(link) : "Unknown client status";
+          cs.append(
+            row(
+              [node("strong", p.name), node("small", "WireGuard " + p.slot.slice(-1) + " · " + desc)],
+              [
+                node("strong", p.enabled ? "Allowed in rules" : "Disabled in rules"),
+                node("small", "Linked rules · " + refs.length),
+              ],
+              [
+                toggle("Allow " + p.name, p.enabled, (v) => {
+                  const active = refs.filter((r) => r.enabled);
+                  if (!v && active.length)
+                    throw Error("Update these enabled rules first · " + active.map((r) => r.id).join(", "));
+                  const c = clone(draft);
+                  c.connections[i].enabled = v;
+                  change(c);
+                }),
+                button("Edit", "Edit connection " + p.id, () => editor("connection", i)),
+                button("Delete", "Delete connection " + p.id, () => remove("connection", i), "danger"),
+              ],
+              !p.enabled,
+            ),
+          );
+        });
+        const rs = $("ruleRows"),
+          overlaps = conflicts();
+        $("ruleMetricNote").textContent = overlaps.size ? "Overlaps detected · " + overlaps.size : "active rules";
+        // Suggest a group for the longest adjacent run. Never merge saved
+        // domains automatically: separate sets have independent address limits.
+        let prior, count = 0, longest = 0;
+        for (const r of draft.rules) {
+          if (!r.enabled) continue;
+          const key = dnsName(r.target)
+            ? JSON.stringify([r.via, r.source, r.backup, r.fallback])
+            : null;
+          count = key ? (key === prior ? count + 1 : 1) : 0;
+          prior = key;
+          longest = Math.max(longest, count);
+        }
+        $("groupTip").hidden = longest < 8;
+        $("groupTip").textContent = "Consecutive domain rules with the same route · " + longest +
+          ". For new lists, create a group under Sites and services. Grouping reduces checks but shares a limit of 2,048 addresses.";
+        rs.replaceChildren();
+        if (!draft.rules.length)
+          empty(rs, "No rules yet", "Create a service or add a rule manually.");
+        draft.rules.forEach((r, i) => {
+          const g = draft.groups.find((g) => "@" + g.id === r.target),
+            name = r.target === "*" ? "All public IPv4 destinations" : g ? g.name || "@" + g.id : r.target,
+            main = [
+              node("strong", name),
+              node("small", "№ " + r.priority + " · " + r.id + " · " + sourceName(r)),
+            ];
+          if (overlaps.has(r.id)) {
+            const o = overlaps.get(r.id),
+              n = node("span", (o.fully ? "Fully shadowed by " : "Overlaps rule ") + o.id);
+            n.className = "attention";
+            main.push(n);
+          }
+          const detail = [
+            node("strong", viaName(r.via)),
+            node(
+              "small",
+              r.via === "wan"
+                ? "Direct connection"
+                : r.backup
+                  ? "Backup · " + viaName(r.backup)
+                  : r.fallback === "block"
+                    ? "Block on failure"
+                    : "Allow WAN on failure",
+            ),
+          ];
+          rs.append(
+            row(
+              main,
+              detail,
+              [
+                toggle("Enable rule " + r.id, r.enabled, (v) => {
+                  const c = clone(draft);
+                  c.rules[i].enabled = v;
+                  change(c);
+                }),
+                button("Edit", "Edit rule " + r.id, () => editor("rule", i)),
+                button("Delete", "Delete rule " + r.id, () => remove("rule", i), "danger"),
+              ],
+              !r.enabled,
+            ),
+          );
+        });
+        filterRules();
+      }
+      function nextId(prefix, items) {
+        let n = 1;
+        while (items.some((x) => x.id === prefix + n)) n++;
+        return prefix + n;
+      }
+      function nextPriority() {
+        const used = new Set(draft.rules.map((r) => r.priority));
+        for (let n = 10; n <= 9999; n += 10) if (!used.has(n)) return n;
+        for (let n = 1; n <= 9999; n++) if (!used.has(n)) return n;
+        return 9999;
+      }
+      function routeOptions(select, includeBlank = false, includeWan = true) {
+        select.replaceChildren();
+        if (includeBlank) select.add(new Option("None", ""));
+        const simple = editorKind === "devices" || select.id === "siteVia" || select.id === "siteBackup";
+        for (const p of connections())
+          if (!simple || p.enabled)
+            select.add(new Option(p.name + (p.enabled ? "" : " · disabled"), p.id));
+        for (let i = 1; i <= 5; i++) {
+          const slot = "wgc" + i;
+          if (simple && connections().some((p) => p.slot === slot)) continue;
+          select.add(new Option("WireGuard " + i + " · Merlin", slot));
+        }
+        if (includeWan) select.add(new Option("Direct internet (WAN)", "wan"));
+      }
+      // Catalog v2 only seeds editable copies. No remote updates. Shared
+      // media infrastructure must never be included without an explicit choice.
+      const templates = {
+        video: {
+          name: "Video demo",
+          domains: ["video.example", "short.example", "player.example"],
+          help: "Includes the site, short links and embedded player. Video streams may still use the WAN.",
+          warning: "Streams may use media.example. Including this shared domain may affect other services.",
+          extras: [
+            ["Video", "media.example"],
+            ["Images", "images.example"],
+            ["Video API", "api.example"],
+          ],
+        },
+        code: {
+          name: "Code demo",
+          domains: ["code.example", "assets.example"],
+          help: "Includes the site and interface assets. External files and shared CDNs are outside this group.",
+        },
+      };
+      for (const [key, template] of Object.entries(templates))
+        $("starters").append(button("＋ " + template.name, "Add " + template.name, () => {
+          editor("site", -1);
+          $("template").value = key;
+          $("template").onchange();
+          $("siteVia").focus();
+        }));
+      function siteNames(text) {
+        const raw = text
+          .split(/[\s,]+/)
+          .filter(Boolean);
+        if (raw.some((x) => !dnsName(x)))
+          throw Error("Enter domain names without a scheme, path or wildcard.");
+        const domains = [...new Set(raw.map((s) => s.toLowerCase().replace(/\.$/, "")))];
+        if (domains.length > DOMAIN_LIMIT) throw Error("The policy can contain up to 512 domains.");
+        return { domains, duplicates: raw.length - domains.length };
+      }
+      function listActions() {
+        const input = $("domains"),
+          out = $("listNote"),
+          selector = $("template");
+        const markAdded = () => {
+          const names = new Set(input.value.toLowerCase().split(/[\s,]+/).map((s) => s.replace(/\.$/, "")));
+          for (const b of $("extras").querySelectorAll("button")) {
+            b.disabled = names.has(b.dataset.domain);
+            b.textContent = (b.disabled ? "✓ " : "＋ ") + b.dataset.title;
+          }
+        };
+        input.oninput = markAdded;
+        const add = (text, description) => {
+          const { domains, duplicates } = siteNames(input.value + "\n" + text);
+          const merged = domains.join("\n");
+          if (bytes(merged) > CONFIG_LIMIT) throw Error("The list exceeds 32 KiB.");
+          input.value = merged;
+          markAdded();
+          out.textContent =
+            description + " Domains added or retained · " + domains.length + "." + (duplicates ? " Duplicates removed · " + duplicates + "." : "");
+        };
+        for (const [key, t] of Object.entries(templates)) selector.add(new Option(t.name, key));
+        selector.onchange = () => {
+          const t = templates[selector.value];
+          if (!t) return;
+          try {
+            add(t.domains.join("\n"), t.help);
+            const extras = $("extras");
+            extras.replaceChildren();
+            if (t.warning) extras.append(node("p", t.warning));
+            for (const [label, domain] of t.extras || []) {
+              const b = button(label, "Add " + domain, () => {
+                try {
+                  add(domain, "Added · " + domain + ".");
+                } catch (e) {
+                  out.textContent = e.message;
+                }
+              });
+              b.dataset.domain = domain;
+              b.dataset.title = label;
+              extras.append(b);
+            }
+            markAdded();
+            if (!$("name").value) $("name").value = t.name;
+          } catch (e) {
+            out.textContent = e.message;
+          }
+        };
+        $("listFile").onchange = async (e) => {
+          const file = e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          try {
+            if (file.size > CONFIG_LIMIT) throw Error("The file exceeds 32 KiB.");
+            const text = await file.text();
+            if (input === $("domains") && $("modal").open) add(text, "List added.");
+          } catch {
+            out.textContent = "Check the file size and domain names. Use up to 32 KiB of plain text without URLs.";
+          }
+        };
+        $("exportList").onclick = () => {
+          try {
+            const { domains } = siteNames(input.value);
+            if (!domains.length) throw Error("Enter domain names.");
+            const link = document.createElement("a");
+            link.download = "xt12-domains.txt";
+            link.href = URL.createObjectURL(
+              new Blob([domains.join("\n") + "\n"], { type: "text/plain;charset=utf-8" }),
+            );
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+          } catch (e) {
+            out.textContent = e.message;
+          }
+        };
+      }
+      function deviceGroupEditor(item) {
+        $("title").textContent = (item ? "Edit" : "Create") + " device group";
+        $("editorLead").textContent = "This group matches IPv4 addresses. It cannot detect a change of device. The lab DHCP service must reserve each address separately.";
+        $("editorFields").innerHTML = `
+          <label class="field">Group name<input id="name" maxlength="96" required placeholder="e.g. Tablets"></label>
+          <label class="field">Device IPv4 addresses<textarea id="addresses" rows="4" required maxlength="1024" spellcheck="false"
+            placeholder="10.77.0.2&#10;10.77.0.3"></textarea>
+            <small>Enter 1 to 16 unique addresses on the primary lab LAN. Separate them with line breaks, spaces or commas.</small></label>
+          <label class="field">Group ID<input id="internalId" maxlength="24" required>
+            <small>Use ASCII letters, digits, hyphens and underscores. Rule references update automatically.</small></label>
+          <p class="muted small" id="memberPlan" role="status"></p>`;
+        $("name").value = item?.name || "";
+        $("internalId").value = item?.id || nextId("devices", devices());
+        $("addresses").value = item?.addresses.join("\n") || "";
+        const refs = item ? draft.rules.filter((r) => r.source === "@" + item.id) : [];
+        const plan = () => {
+          const n = deviceIPs("addresses").length;
+          const used = matchCount(draft) + (n - (item?.addresses.length || 0)) * refs.filter((r) => r.enabled).length;
+          $("memberPlan").textContent = "Addresses " + n + " / 16 · Conditions " + used + " / " + MATCH_LIMIT +
+            (refs.length ? ". Changing the group affects these rules — " + refs.map((r) => r.id).join(", ") + "."
+              : ". You can add a rule for this group after saving it.");
+        };
+        $("addresses").oninput = plan;
+        plan();
+        $("modal").showModal();
+      }
+      function sourceFields(id) {
+        return `<div class="fields wide" id="${id}Field">
+          <label class="field">Source<select id="sourceGroup"><option value="">All devices or one IPv4 address</option></select></label>
+          <label class="field">Device IPv4 address<input id="${id}" maxlength="15" placeholder="All devices"></label>
+          <small id="sourceSummary" class="muted"></small>
+        </div>`;
+      }
+      function sourceOptions(id, source = "") {
+        const select = $("sourceGroup"), input = $(id);
+        for (const g of devices()) select.add(new Option(g.name + " @" + g.id, "@" + g.id));
+        select.parentElement.hidden = !devices().length;
+        input.parentElement.classList.toggle("wide", !devices().length);
+        if (deviceGroup(draft, source)) select.value = source;
+        else input.value = source;
+        const updateSource = () => {
+          const group = deviceGroup(draft, select.value);
+          input.parentElement.hidden = !!group;
+          $("sourceSummary").hidden = !group;
+          $("sourceSummary").textContent = group ? "@" + group.id + " · " + group.addresses.join(", ") : "";
+        };
+        select.onchange = updateSource;
+        updateSource();
+      }
+      const readSource = (id) => $("sourceGroup").value || $(id).value.trim();
+      function batchEditor() {
+        $("title").textContent = "VPN for devices";
+        $("editorLead").textContent = "Each IPv4 address gets its own rule. The policy blocks matches if neither the primary nor the backup VPN has a route.";
+        $("editorFields").innerHTML = `
+          <label class="field">Device IPv4 addresses<textarea id="source" rows="3" required spellcheck="false" placeholder="10.77.0.2&#10;10.77.0.3"></textarea>
+            <small>Enter reserved addresses on the primary lab LAN, one per line or separated by commas.</small></label>
+          <div class="fields">
+            <label class="field">Primary VPN<select id="via" required></select></label>
+            <label class="field">Backup<select id="backup"></select></label>
+            <label class="field">Destination<select id="target"><option value="*">All public IPv4 addresses (*)</option></select></label>
+            <label class="field">Starting priority<input id="priority" type="number" min="1" max="9999" required></label>
+          </div>
+          <p class="muted small">Priorities run consecutively, lowest number first. For all public IPv4 destinations, select * and review any exceptions.</p>
+          <p class="small" id="devicePlan" role="status"></p>`;
+        routeOptions($("via"), false, false);
+        routeOptions($("backup"), true, false);
+        if (!$("via").length) $("issue").textContent = "Enable a VPN under Connections first.";
+        for (const g of draft.groups) $("target").add(new Option((g.name || "") + " @" + g.id, "@" + g.id));
+        $("priority").value = nextPriority();
+        const plan = () => {
+          const n = deviceIPs().length, p = +$("priority").value;
+          const available = Math.min(96 - draft.rules.length, MATCH_LIMIT - matchCount(draft));
+          $("devicePlan").textContent = "Rules to add · " + n + " of " + available +
+            (n && p ? " · priorities " + p + (n > 1 ? "–" + (p + n - 1) : "") : "");
+        };
+        $("source").oninput = $("priority").oninput = plan;
+        plan();
+        $("modal").showModal();
+      }
+      const deviceIPs = (id = "source") => $(id).value.split(/[\s,;]+/).filter(Boolean);
+      function addDevices() {
+        const c = clone(draft), ips = deviceIPs(), target = $("target").value;
+        if (!ips.length || !ips.every(privateIP)) throw Error("Check each device's private IPv4 address.");
+        if (new Set(ips).size !== ips.length) throw Error("Remove duplicate addresses.");
+        if (ips.length + c.rules.length > 96) throw Error("A policy can have up to 96 rules.");
+        const via = $("via").value, backup = $("backup").value;
+        let priority = +$("priority").value;
+        for (const source of ips) {
+          if (c.rules.some(r => r.source === source && r.target === target))
+            throw Error("Device " + source + " already has a rule for this destination.");
+          if (c.rules.some(r => r.priority === priority))
+            throw Error("Priority " + priority + " is in use. Change the starting priority.");
+          const r = { id: nextId("rule", c.rules), source, target, priority: priority++, via, enabled: true, fallback: "block" };
+          if (backup) r.backup = backup;
+          c.rules.push(r);
+        }
+        const overlaps = conflicts(c.rules.slice().sort((a, b) => a.priority - b.priority));
+        for (const r of c.rules.slice(draft.rules.length)) {
+          const hit = overlaps.get(r.id);
+          if (hit?.fully) throw Error("Rule " + hit.id + " matches first. Check the priority.");
+        }
+        change(c, "Rules added to the draft · " + ips.length + ". Check their order before applying the draft in the lab.");
+        $("modal").close();
+      }
+      function editor(kind, i, groupSource = "") {
+        editing = i;
+        editorKind = kind;
+        const site = kind === "site",
+          conn = kind === "connection",
+          item = (site ? draft.groups : conn ? connections() : draft.rules)[i],
+          siteRules = site && item ? draft.rules.filter((r) => r.target === "@" + item.id) : [],
+          siteRule = siteRules.length === 1 ? siteRules[0] : null;
+        $("editor").reset();
+        $("issue").textContent = "";
+        if (kind === "device") return deviceGroupEditor(devices()[i]);
+        if (kind === "devices") return batchEditor();
+        $("title").textContent =
+          (item ? "Edit " : "Add ") + (site ? "service" : conn ? "connection" : "rule");
+        $("editorLead").textContent = site
+          ? "The group includes all subdomains of each entry. You can edit the list."
+          : conn
+            ? "A binding references an existing Merlin slot and leaves its settings unchanged."
+            : "The first matching rule in priority order determines the route.";
+        if (site)
+          $("editorFields").innerHTML =
+            `<div class="fields">
+              <label class="field">Start from a template<select id="template"><option value="">Optional</option></select></label>
+              <label class="field">Service name<input id="name" maxlength="96" required placeholder="e.g. Video"></label>
+            </div>
+            <div class="stack" id="siteRouteField">
+              <label class="field">Primary connection<select id="siteVia"></select>
+                <small id="siteAction"></small>
+              </label>
+              ${sourceFields("siteSource")}
+              <label class="field" id="siteFallbackField">If the VPN route is missing<select id="siteFallback"><option value="block">Block</option><option value="wan">Allow WAN</option></select></label>
+              <label class="field" id="siteBackupField">Backup connection<select id="siteBackup"></select>
+                <small>The backup needs an enabled client, routes and a recent handshake. If the primary retains its routes, only a separate TCP check can detect failure. This does not confirm delivery.</small>
+              </label>
+            </div>
+            <p id="siteRouteNote" class="muted small"></p>
+            <div id="extras" class="small"></div>
+            <label class="field">Domains<textarea id="domains" maxlength="32768" required placeholder="video.example&#10;cdn.example"></textarea>
+              <small>Separate entries with line breaks, spaces or commas. The editor removes duplicates.</small>
+            </label>
+            <p id="listNote" role="status" class="muted small"></p>
+            <div class="actions">
+              <label class="button compact file">Load TXT<input id="listFile" type="file" accept=".txt,text/plain" hidden></label>
+              <button type="button" class="button compact" id="exportList">Download TXT</button>
+            </div>
+            <details><summary>Advanced options</summary><div class="stack">
+              <label class="field">Group ID<input id="internalId" maxlength="24" required>
+                <small>Use ASCII letters, digits, hyphens and underscores.</small>
+              </label>
+            </div></details>`;
+        else if (conn)
+          $("editorFields").innerHTML =
+            `<label class="field">Connection name<input id="name" maxlength="96" required placeholder="e.g. Lab VPN"></label><label class="field">Configured Merlin slot<select id="slot" required><option value="">Select a slot</option></select><small id="slotStatus" role="status"></small></label><label class="checkline"><input id="enabled" type="checkbox"> Allow rules to use this connection</label><details><summary>Connection ID</summary><div class="stack"><label class="field">ID<input id="internalId" maxlength="24" required><small>Use ASCII letters, digits, hyphens and underscores.</small></label></div></details>`;
+        else
+          $("editorFields").innerHTML =
+            `<div class="fields">
+              ${sourceFields("source")}
+              <label class="field">Destination<select id="targetKind">
+                <option value="">Domain, IP address or subnet</option><option value="*">All public IPv4 addresses (*)</option>
+              </select><small>* requires a device or group, a VPN and a blocking fallback.</small></label>
+              <label class="field">Domain or address<input id="target" maxlength="254" required placeholder="example.org or IPv4">
+                <small>A domain also matches its subdomains.</small></label>
+              <label class="field">Route via<select id="via"></select></label>
+              <label class="field">If the VPN fails<select id="fallback"><option value="block">Block</option><option value="wan">Allow WAN</option></select></label>
+              <label class="field wide">Backup connection<select id="backup"></select><small>The backup needs routes, a recent handshake and a passing TCP check if enabled. If the primary stops responding but retains its routes, switching requires both TCP monitoring and a ready backup. Otherwise the primary stays selected.</small></label>
+              <label class="field">Priority<input id="priority" type="number" min="1" max="9999" required></label>
+              <label class="field">Rule ID<input id="internalId" maxlength="24" required></label>
+            </div>`;
+        if (site) {
+          listActions();
+          $("name").value = item?.name || item?.id || "";
+          $("domains").value = item?.domains.join("\n") || "";
+          $("internalId").value = item?.id || nextId("group", draft.groups);
+          routeOptions($("siteVia"), !siteRule);
+          routeOptions($("siteBackup"), true, false);
+          // Imported policies can refer to a slot directly or to a disabled
+          // binding. Keep that value visible when editing the existing rule.
+          for (const [select, value] of [[$("siteVia"), siteRule?.via], [$("siteBackup"), siteRule?.backup]])
+            if (value && !Array.from(select.options).some((o) => o.value === value))
+              select.add(new Option(viaName(value) + " · current route", value));
+          $("siteVia").value = siteRule?.via || "";
+          $("siteFallback").value = siteRule?.fallback || "block";
+          $("siteBackup").value = siteRule?.backup || "";
+          sourceOptions("siteSource", siteRule?.source);
+          $("siteRouteField").hidden = siteRules.length > 1;
+          $("siteRouteNote").textContent = siteRules.length > 1
+            ? "Several rules use this group. Edit them separately under Advanced rules."
+            : siteRule ? "Editing rule " + siteRule.id + " at priority " + siteRule.priority +
+              (siteRule.enabled ? "." : ". This rule is disabled.") : "";
+          let previousVia = $("siteVia").value;
+          const siteChoice = () => {
+            const via = $("siteVia").value;
+            const vpn = !!via && via !== "wan";
+            if (previousVia === "wan" && vpn) $("siteFallback").value = "block";
+            if (via === "wan") $("siteFallback").value = "wan";
+            if (!via) $("siteFallback").value = "block";
+            previousVia = via;
+            $("siteFallbackField").hidden = !vpn;
+            $("siteBackupField").hidden = !vpn || $("siteFallback").value !== "block";
+            if ($("siteBackupField").hidden) $("siteBackup").value = "";
+            $("siteSourceField").hidden = siteRules.length > 1 || (!via && !readSource("siteSource"));
+            $("siteAction").textContent = !via ? "This group has no rule. You can assign a route later."
+              : via === "wan" ? "Matching traffic goes directly to the WAN without a VPN."
+                : $("siteFallback").value === "block" ? "If the VPN route is missing and no backup is available, the policy blocks recognized addresses."
+                  : "If the VPN route is missing, the policy allows direct WAN access.";
+          };
+          $("siteVia").onchange = siteChoice;
+          $("siteFallback").onchange = siteChoice;
+          siteChoice();
+        } else if (conn) {
+          $("name").value = item?.name || "";
+          $("internalId").value = item?.id || nextId("vpn", connections());
+          for (let i = 1; i <= 5; i++) $("slot").add(new Option("WireGuard " + i + " · wgc" + i, "wgc" + i));
+          $("slot").value = item?.slot || "";
+          $("slot").onchange = renderSlotStatus;
+          renderSlotStatus();
+          $("enabled").checked = item?.enabled ?? true;
+        } else {
+          $("internalId").value = item?.id || nextId("rule", draft.rules);
+          sourceOptions("source", item?.source || groupSource);
+          $("priority").value = item?.priority || nextPriority();
+          const target = item?.target || (groupSource ? "*" : "");
+          for (const g of draft.groups)
+            $("targetKind").add(new Option((g.name || "") + " @" + g.id, "@" + g.id));
+          if (target === "*" || target.startsWith("@")) $("targetKind").value = target;
+          else $("target").value = target;
+          const targetChoice = () => {
+            $("target").disabled = !!$("targetKind").value;
+            $("target").parentElement.hidden = $("target").disabled;
+            $("targetKind").parentElement.classList.toggle("wide", $("target").disabled);
+          };
+          $("targetKind").onchange = targetChoice;
+          targetChoice();
+          routeOptions($("via"));
+          routeOptions($("backup"), true, false);
+          $("via").value = item?.via || connections().find((p) => p.enabled)?.id || "wgc1";
+          $("fallback").value = item?.fallback || "block";
+          $("backup").value = item?.backup || "";
+          ruleChoice();
+          let previousVia = $("via").value;
+          $("via").onchange = () => {
+            if (previousVia === "wan" && $("via").value !== "wan") $("fallback").value = "block";
+            previousVia = $("via").value;
+            ruleChoice();
+          };
+          $("fallback").onchange = ruleChoice;
+        }
+        $("modal").showModal();
+      }
+      function ruleChoice() {
+        const wan = $("via").value === "wan";
+        if (wan) $("fallback").value = "wan";
+        $("fallback").disabled = wan;
+        $("backup").disabled = wan || $("fallback").value !== "block";
+        if ($("backup").disabled) $("backup").value = "";
+      }
+      $("editor").oninput = () => ($("issue").textContent = "");
+      $("editor").onsubmit = (e) => {
+        e.preventDefault();
+        try {
+          if (editorKind === "devices") return addDevices();
+          const c = clone(draft),
+            site = editorKind === "site",
+            device = editorKind === "device",
+            conn = editorKind === "connection",
+            items = site ? c.groups : device ? (c.devices ??= []) : conn ? (c.connections ??= []) : c.rules,
+            old = items[editing],
+            id = $("internalId").value.trim();
+          let x,
+            notice = "";
+          if (device) {
+            x = { id, name: $("name").value, addresses: deviceIPs("addresses") };
+            if (old)
+              for (const r of c.rules)
+                if (r.source === "@" + old.id) r.source = "@" + id;
+          } else if (site) {
+            const { domains, duplicates } = siteNames($("domains").value);
+            const source = readSource("siteSource");
+            if (!$("siteRouteField").hidden && source && !$("siteVia").value)
+              throw Error("Select a route for the device or group, or clear the source.");
+            if (duplicates) notice = "Duplicates removed · " + duplicates + ". Changes saved in the draft.";
+            x = { id, name: $("name").value, domains };
+            const refs = old ? c.rules.filter((r) => r.target === "@" + old.id) : [];
+            if (old && old.id !== id)
+              c.rules.forEach((r) => {
+                if (r.target === "@" + old.id) r.target = "@" + id;
+              });
+            if (!$("siteRouteField").hidden && $("siteVia").value) {
+              const via = $("siteVia").value,
+                r = refs[0] || {
+                  id: nextId("rule", c.rules),
+                  priority: nextPriority(),
+                  enabled: true,
+                  target: "@" + id,
+                };
+              r.via = via;
+              r.fallback = via === "wan" ? "wan" : $("siteFallback").value;
+              if (source) r.source = source;
+              else delete r.source;
+              if ($("siteBackup").value && via !== "wan" && r.fallback === "block") r.backup = $("siteBackup").value;
+              else delete r.backup;
+              if (!refs.length) c.rules.push(r);
+            }
+          } else if (conn) {
+            x = { id, name: $("name").value, slot: $("slot").value, enabled: $("enabled").checked };
+            if (old && old.id !== id)
+              c.rules.forEach((r) => {
+                if (r.via === old.id) r.via = id;
+                if (r.backup === old.id) r.backup = id;
+              });
+          } else {
+            x = {
+              id,
+              priority: Number($("priority").value),
+              enabled: old?.enabled ?? true,
+              target: $("targetKind").value || $("target").value.trim(),
+              via: $("via").value,
+              fallback: $("fallback").value,
+            };
+            if (readSource("source")) x.source = readSource("source");
+            if ($("backup").value) x.backup = $("backup").value;
+          }
+          if (old) items[editing] = x;
+          else items.push(x);
+          if (device && old && c.rules.some((r) => r.enabled && r.source === "@" + id)) {
+            validate(c);
+            if (old.addresses.join() !== x.addresses.join() &&
+                !confirm("Change the group for all linked rules? Applying these changes may send some traffic over the WAN."))
+              return;
+          }
+          change(c, notice);
+          $("modal").close();
+        } catch (err) {
+          $("issue").textContent = err.message;
+          $("issue").scrollIntoView({ block: "nearest" });
+        }
+      };
+      function remove(kind, i) {
+        const c = clone(draft);
+        if (kind === "site" || kind === "device") {
+          const items = kind === "site" ? c.groups : c.devices,
+            g = items[i],
+            refs = c.rules.filter((r) => (kind === "site" ? r.target : r.source) === "@" + g.id);
+          if (refs.length)
+            return status(
+              "Rules using this group include " +
+                refs.map((r) => r.id).join(", ") +
+                ". Edit those rules first.",
+              true,
+            );
+          if (confirm("Remove group " + (g.name || g.id) + " @" + g.id + " from the draft?")) {
+            items.splice(i, 1);
+            change(c);
+          }
+        } else if (kind === "connection") {
+          const p = c.connections[i],
+            named = c.rules.filter((r) => r.via === p.id || r.backup === p.id),
+            direct = c.rules.filter((r) => r.via === p.slot || r.backup === p.slot);
+          if (named.length)
+            return status(
+              "Rules using this connection include " +
+                named.map((r) => r.id).join(", ") +
+                ". Edit those rules first.",
+              true,
+            );
+          if (
+            confirm(
+              "Remove binding " +
+                p.name +
+                "? The Merlin client will stay unchanged." +
+                (direct.length
+                  ? " Rules using this slot directly include " + direct.map((r) => r.id).join(", ") + "."
+                  : ""),
+            )
+          ) {
+            c.connections.splice(i, 1);
+            change(c);
+          }
+        } else {
+          const r = c.rules[i],
+            risk = r.enabled && r.via !== "wan" && r.fallback === "block";
+          if (confirm("Delete rule " + r.id + " from the draft?" +
+            (risk ? " Applying the draft may send matching traffic directly over the WAN." : ""))) {
+            c.rules.splice(i, 1);
+            change(c);
+          }
+        }
+      }
+      $("addSite").onclick = () => editor("site", -1);
+      $("addConnection").onclick = () => editor("connection", -1);
+      $("addRule").onclick = () => editor("rule", -1);
+      $("cancel").onclick = () => $("modal").close();
+      document.querySelectorAll("[data-tab]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            tab = b.dataset.tab;
+            render();
+            window.scrollTo(0, 0);
+          }),
+      );
+      document.querySelectorAll("[data-go]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            tab = b.dataset.go;
+            render();
+            window.scrollTo(0, 0);
+          }),
+      );
+      $("undo").onclick = () => {
+        if (confirm("Discard all changes to the draft?")) change(clone(saved));
+      };
+      $("export").onclick = () => {
+        const link = document.createElement("a");
+        link.download = "xt12-rules.json";
+        link.href = URL.createObjectURL(new Blob([json(draft)], { type: "application/json" }));
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      };
+      $("import").onclick = () => $("file").click();
+      function dnsChange(before, after) {
+        if (!!before.checkedDNS === !!after.checkedDNS) return "";
+        return after.checkedDNS
+          ? " This enables experimental DNS checks, which require a separate local DNS server."
+          : " This disables experimental DNS checks.";
+      }
+      $("file").onchange = async (e) => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        try {
+          if (file.size > CONFIG_LIMIT) throw Error("The file exceeds 32,768 bytes.");
+          const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
+          const c = parsePolicy(raw);
+          if (confirm("Replace the draft? Rules in the file · " + c.rules.length +
+            " · device groups · " + (c.devices?.length || 0) + "." + dnsChange(draft, c))) change(c);
+        } catch (err) {
+          status(err instanceof SyntaxError || err instanceof TypeError ? "Use valid UTF-8 JSON." : err.message, true);
+        }
+      };
+      function decision(r) {
+        if (!r) return "The default route is direct WAN. DNS history may block access for up to four hours.";
+        const route = viaName(r.via) + " · " + r.id + " · priority " + r.priority +
+          (deviceGroup(draft, r.source) ? " · " + sourceName(r) : "");
+        if (r.via === "wan") return route;
+        const fallback = r.backup ? "backup " + viaName(r.backup) + ", then block"
+          : r.fallback === "wan" ? "direct WAN" : "block";
+        const description = route + ". Fallback · " + fallback + ".";
+        if (!privatePanel || !verifiedSnapshot()) return description;
+        if (!same())
+          return description + " The draft differs from the snapshot. The route after applying it is unknown. " +
+            "If TCP monitoring was enabled, changing rules requires enabling it again.";
+        const primary = info.links[slotFor(r.via)],
+          standby = r.backup && info.links[slotFor(r.backup)],
+          monitored = Object.values(info.links).some((l) => l.probe !== undefined);
+        if (!primary || (r.backup && !standby)) return description + " The snapshot lacks enough slot data to estimate the route.";
+        if (monitored && r.backup && (primary.probe === undefined || standby.probe === undefined))
+          return description + " The snapshot lacks TCP check results for this pair. No estimate is available.";
+        const eligible = standby && standby.configured && standby.routes && standby.handshake &&
+          (!monitored || standby.probe === "up");
+        let estimate;
+        if (!primary.routes) {
+          estimate = r.fallback === "wan" ? "direct WAN by explicit rule" :
+            eligible ? "backup " + viaName(r.backup) : "block";
+        } else if (primary.probe === "down" && eligible) {
+          estimate = "backup " + viaName(r.backup) + " because the monitor cannot reach its targets over the primary connection";
+        } else {
+          estimate = "primary connection" + (primary.probe === "down"
+            ? ". The monitor cannot reach its targets over the primary connection and no backup is ready" : "");
+        }
+        return description + " Snapshot estimate · " + estimate + ". The actual route and delivery are unconfirmed.";
+      }
+      $("diagnostic").onsubmit = (e) => {
+        e.preventDefault();
+        const input = $("query").value.trim(),
+          ip = $("client").value.trim();
+        if (!(dnsName(input) || (ipv4(input) && address(input))) || (ip && !privateIP(ip))) {
+          $("answer").textContent = "Check the domain and the device's private IPv4 address.";
+          return;
+        }
+        // Rules are in ascending priority. Once a general rule matches,
+        // lower-priority source rules cannot affect any client.
+        const q = input.toLowerCase().replace(/\.$/, ""),
+          exceptions = new Map();
+        let general;
+        for (const r of draft.rules) {
+          if (!r.enabled || !targets(r).some((d) => contains(d, q))) continue;
+          if (!r.source) {
+            general = r;
+            break;
+          }
+          for (const address of sources(draft, r)) if (!exceptions.has(address)) exceptions.set(address, r);
+        }
+        if (ip) {
+          $("answer").textContent = (exceptions.has(ip) ? "Device" : "General route") +
+            " · " + ip + "\n" + decision(exceptions.get(ip) || general);
+          return;
+        }
+        const lines = ["General route", decision(general)];
+        if (exceptions.size) {
+          lines.push("", "Device-specific rules");
+          for (const [source, rule] of exceptions) lines.push(source + " → " + decision(rule));
+        } else lines.push("No device-specific exceptions.");
+        $("answer").textContent = lines.join("\n");
+      };
+      for (const id of ["query", "client"]) $(id).oninput = () => ($("answer").textContent = "");
+      for (const id of ["routeSource", "routeTarget"])
+        $(id).oninput = () => ($("routeAnswer").textContent = "");
+      const AWG_FIELDS = new Set([
+        "Jc",
+        "Jmin",
+        "Jmax",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "HeaderProtectionKey",
+        "RandomTrailers",
+        "DisableCookies",
+        "KeepaliveTimeout",
+        "RekeyAfterTime",
+        "RekeyTimeout",
+        "RejectAfterTime",
+        "MaxHandshakeAttempts",
+        "ContentPaddingAddition",
+      ]);
+      // Conservative common subset of the pinned tools and Go UAPI. Never
+      // generate a transport configuration or silently ignore missing options.
+      function checkAWG(a, p) {
+        const ranges = [];
+        const bounded = (name, value, max, ranged) => {
+          if (value === undefined) return null;
+          const m = /^([0-9]{1,10})(?:-([0-9]{1,10}))?$/.exec(value);
+          if (!m || (!ranged && m[2] !== undefined) || +m[1] > max || +m[2] > max || +m[1] > +m[2])
+            throw Error("Invalid value or range for " + name);
+          return [+m[1], +(m[2] ?? m[1])];
+        };
+        for (const k of ["Jc", "Jmin", "Jmax", "S1", "S2", "S3", "S4"]) bounded(k, a[k], 65535, false);
+        if (+a.Jmin > +a.Jmax) throw Error("Jmin exceeds Jmax.");
+        if (a.HeaderProtectionKey && ["S1", "S2", "S3", "S4"].some((k) => a[k] === undefined || +a[k] < 12))
+          throw Error("HeaderProtectionKey requires S1 through S4 to each be at least 12.");
+        // A newly created AmneziaWG 3.1 device retains its default values
+        // for omitted headers. Partial updates to live UAPI are out of scope.
+        for (let i = 1; i <= 4; i++) {
+          const k = "H" + i;
+          const pair = bounded(k, a[k], 4294967295, true) ?? [i, i];
+          if (ranges.some(([lo, hi]) => lo <= pair[1] && hi >= pair[0]))
+            throw Error("The H1–H4 ranges overlap. Missing values for a new client default to 1, 2, 3 and 4 respectively.");
+          ranges.push(pair);
+        }
+        for (const k of ["RandomTrailers", "DisableCookies"])
+          if (a[k] !== undefined && !/^(on|off)$/.test(a[k])) throw Error("Expected on or off for " + k);
+        for (const k of [
+          "ContentPaddingAddition",
+          "RekeyAfterTime",
+          "RekeyTimeout",
+          "RejectAfterTime",
+          "KeepaliveTimeout",
+          "MaxHandshakeAttempts",
+        ])
+          bounded(k, a[k], 65535, true);
+        bounded("PersistentKeepalive", p.PersistentKeepalive, 65535, true);
+        for (const k of ["I1", "I2", "I3", "I4", "I5"]) {
+          if (!(k in a)) continue;
+          // Preview only. Accept one bounded tag per field and preserve
+          // its internal separator. No template expansion or evaluation.
+          const tag = a[k].match(/^<r(?:d|c)? ([1-9]\d{0,2})>$/);
+          if (a[k] !== "<t>" && !/^<b 0x(?:[\da-fA-F]{2}){1,64}>$/.test(a[k]) &&
+              !(tag && +tag[1] <= 64))
+            throw Error("Unsupported format for " + k + ". Contents hidden.");
+        }
+      }
+      function profileMessage(title, lines) {
+        $("bindProfile").hidden = true;
+        const box = $("profileResult");
+        box.replaceChildren();
+        box.append(node("strong", title));
+        for (const line of lines) {
+          const p = node("p", line);
+          p.className = "small";
+          box.append(p);
+        }
+      }
+      function isIPv6(s) {
+        try {
+          return (
+            typeof s === "string" &&
+            s.includes(":") &&
+            !s.includes("%") &&
+            !!new URL("http://[" + s + "]/").hostname
+          );
+        } catch {
+          return false;
+        }
+      }
+      function ipAny(s) {
+        return ipv4(s) || isIPv6(s);
+      }
+      function cidr(s) {
+        const parts = s.split("/");
+        if (parts.length > 2 || !ipAny(parts[0])) return false;
+        if (parts.length === 1) return true;
+        return /^(0|[1-9]\d{0,2})$/.test(parts[1]) && +parts[1] <= (ipv4(parts[0]) ? 32 : 128);
+      }
+      function key32(s) {
+        if (!/^[A-Za-z0-9+/]{43}=$/.test(s)) return false;
+        try {
+          const decoded = atob(s);
+          return decoded.length === 32 && btoa(decoded) === s && /[^\x00]/.test(decoded);
+        } catch {
+          return false;
+        }
+      }
+      function key32url(s) {
+        return /^[A-Za-z0-9_-]{43}$/.test(s) && key32(s.replace(/-/g, "+").replace(/_/g, "/") + "=");
+      }
+      function endpoint(s) {
+        const m = s.match(/^(?:\[([^\]]+)\]|([^:]+)):(\d{1,5})$/);
+        return !!m && +m[3] >= 1 && +m[3] <= 65535 && (m[1] ? isIPv6(m[1]) : ipv4(m[2]) || dnsName(m[2]));
+      }
+      function inspectVless(raw) {
+        let u;
+        try {
+          u = new URL(raw);
+        } catch {
+          throw Error("Invalid VLESS URI");
+        }
+        if (
+          u.protocol !== "vless:" ||
+          u.password ||
+          !["", "/"].includes(u.pathname) ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.username) ||
+          !(
+            dnsName(u.hostname) ||
+            ipv4(u.hostname) ||
+            (u.hostname.startsWith("[") && isIPv6(u.hostname.slice(1, -1)))
+          ) ||
+          !/^\d+$/.test(u.port) ||
+          +u.port < 1 ||
+          +u.port > 65535
+        )
+          throw Error("Check the VLESS UUID, server and port.");
+        const allowed = new Set([
+            "type",
+            "security",
+            "encryption",
+            "sni",
+            "fp",
+            "pbk",
+            "sid",
+            "alpn",
+            "serviceName",
+          ]),
+          seen = new Set(),
+          unknown = [];
+        for (const [k] of u.searchParams) {
+          if (seen.has(k)) throw Error("Duplicate VLESS parameter");
+          seen.add(k);
+          if (!allowed.has(k)) unknown.push(/^[a-zA-Z][a-zA-Z0-9_-]{0,40}$/.test(k) ? k : "unknown field");
+        }
+        if (unknown.length) throw Error("Unrecognized VLESS parameters. Check the field names.");
+        for (const k of allowed)
+          if (!seen.has(k) || !u.searchParams.get(k)) throw Error("Missing VLESS parameter: " + k);
+        if (
+          u.searchParams.get("type") !== "grpc" ||
+          u.searchParams.get("security") !== "reality" ||
+          u.searchParams.get("encryption") !== "none" ||
+          u.searchParams.get("fp") !== "firefox" ||
+          u.searchParams.get("alpn") !== "h2" ||
+          !dnsName(u.searchParams.get("sni")) ||
+          !key32url(u.searchParams.get("pbk")) ||
+          !/^(?:[0-9a-f]{2}){0,8}$/i.test(u.searchParams.get("sid")) ||
+          /[\u0000-\u001f\u007f]/.test(u.searchParams.get("serviceName")) ||
+          bytes(u.searchParams.get("serviceName")) > 256
+        )
+          throw Error(
+            "These parameters do not match the gRPC + REALITY lab profile. No changes were made.",
+          );
+        profileMessage("VLESS format recognized", [
+          "The profile specifies gRPC, REALITY, encryption=none, firefox and alpn=h2. The Xray build tested in the lab also offered HTTP/1.1.",
+          "This panel cannot create a VLESS connection. Compatibility and transport negotiation remain unverified.",
+        ]);
+      }
+      function inspectConf(raw) {
+        if (/[^\S \r\n]| {2,}|\r(?!\n)/.test(raw) || raw.split(/\r?\n/).some((line) => /^ | $|#/.test(line)))
+          throw Error(
+            "Check spacing, indentation and comments. Do not import this text into Merlin.",
+          );
+        let section = "",
+          interfaceSeen = false,
+          peerSeen = false,
+          awg = false,
+          longLine = false;
+        const values = { Interface: {}, Peer: {} },
+          unknown = [],
+          forbidden = [];
+        const normal = {
+          Interface: new Set(["Address", "PrivateKey", "DNS", "MTU"]),
+          Peer: new Set(["PublicKey", "PresharedKey", "AllowedIPs", "Endpoint", "PersistentKeepalive"]),
+        };
+        for (const source of raw.split(/\r?\n/)) {
+          if (bytes(source) >= 255) longLine = true;
+          const line = source.trim();
+          if (!line || line.startsWith("#")) continue;
+          const heading = line.match(/^\[(Interface|Peer)\]$/);
+          if (heading) {
+            if (heading[1] === "Peer" && !interfaceSeen) throw Error("The Interface section must come first.");
+            section = heading[1];
+            if ((section === "Interface" && interfaceSeen) || (section === "Peer" && peerSeen))
+              throw Error("Only one Interface and one Peer are supported.");
+            if (section === "Interface") interfaceSeen = true;
+            else peerSeen = true;
+            continue;
+          }
+          const m = line.match(/^([A-Za-z][A-Za-z0-9]{0,40})\s*=\s*(.*?)\s*$/);
+          if (!m || !section || !m[2]) throw Error("Could not parse a line in the profile.");
+          const key = m[1],
+            v = m[2];
+          if (Object.hasOwn(values[section], key)) throw Error("Duplicate profile parameter");
+          values[section][key] = v;
+          if (/^(PreUp|PostUp|PreDown|PostDown|Table|SaveConfig)$/i.test(key)) forbidden.push(key);
+          else if (AWG_FIELDS.has(key)) {
+            awg = true;
+            if (section !== "Interface") unknown.push(key);
+          } else if (!normal[section].has(key)) unknown.push(key);
+        }
+        if (forbidden.length)
+          throw Error("Prohibited control fields: " + forbidden.join(", ") + ". Commands are never executed.");
+        if (unknown.length) throw Error("Unknown or unsupported fields. Check the profile format.");
+        if (!interfaceSeen || !peerSeen) throw Error("Both Interface and Peer sections are required.");
+        const a = values.Interface,
+          p = values.Peer;
+        for (const k of ["Address", "PrivateKey"]) if (!a[k]) throw Error("Missing Interface / " + k);
+        for (const k of ["PublicKey", "AllowedIPs", "Endpoint"])
+          if (!p[k]) throw Error("Missing Peer / " + k);
+        const split = (v) => v.split(",").map((x) => x.trim());
+        if (
+          !split(a.Address).every(cidr) ||
+          !split(p.AllowedIPs).every(cidr) ||
+          (a.DNS && !split(a.DNS).every((x) => ipAny(x) || dnsName(x))) ||
+          !key32(a.PrivateKey) ||
+          !key32(p.PublicKey) ||
+          (p.PresharedKey && !key32(p.PresharedKey)) ||
+          (a.HeaderProtectionKey && !key32(a.HeaderProtectionKey)) ||
+          !endpoint(p.Endpoint)
+        )
+          throw Error("Check addresses, keys and Endpoint. Values are hidden.");
+        if (a.MTU && (!/^\d{1,5}$/.test(a.MTU) || +a.MTU < 1 || +a.MTU > 65535))
+          throw Error("Invalid MTU");
+        if (
+          !awg &&
+          p.PersistentKeepalive &&
+          (!/^\d{1,5}$/.test(p.PersistentKeepalive) || +p.PersistentKeepalive > 65535)
+        )
+          throw Error("Invalid PersistentKeepalive");
+        if (awg) checkAWG(a, p);
+        const warnings = [];
+        if (a.MTU && (+a.MTU < 576 || +a.MTU > 1500))
+          warnings.push("MTU is outside the 576–1500 range in the Merlin interface.");
+        if (!split(p.AllowedIPs).includes("0.0.0.0/0"))
+          warnings.push("This policy requires 0.0.0.0/0 in AllowedIPs.");
+        if (a.DNS && !split(a.DNS).every(ipAny)) warnings.push("Use IP addresses for DNS entries.");
+        if (longLine)
+          warnings.push("A line reaches or exceeds the Merlin import buffer limit of 255 bytes.");
+        if (bytes(a.Address.replace(/\s/g, "")) >= 64)
+          warnings.push("The Address list reaches the 64-byte Merlin buffer limit.");
+        if (a.DNS && bytes(a.DNS.replace(/\s/g, "")) >= 128)
+          warnings.push("The DNS list reaches the 128-byte Merlin buffer limit.");
+        if (bytes(p.AllowedIPs.replace(/\s/g, "")) >= 4096)
+          warnings.push("The AllowedIPs list reaches the 4096-byte Merlin buffer limit.");
+        const facts = [
+          "Profile structure recognized. Keys and addresses are hidden.",
+          "Addresses: " +
+            split(a.Address).length +
+            " · AllowedIPs: " +
+            split(p.AllowedIPs).length +
+            " · DNS: " +
+            (a.DNS ? "set" : "unset") +
+            " · MTU: " +
+            (a.MTU ? "set" : "unset") +
+            ".",
+        ];
+        if (split(a.Address).some((x) => x.includes(":")) || split(p.AllowedIPs).includes("::/0"))
+          facts.push("This profile includes IPv6. The policy covers IPv4 only. LAN settings remain unchanged.");
+        if (awg)
+          facts.push(
+            "AmneziaWG fields detected: " +
+              Object.keys(a)
+                .filter((k) => AWG_FIELDS.has(k))
+                .join(", ") +
+              ". Only syntax and bounds for the common 3.1 subset were checked. Connections are unavailable. Do not use this profile as standard WireGuard.",
+          );
+        else if (warnings.length)
+          facts.push(
+            "This profile exceeds native importer limits. Do not import it into Merlin.",
+          );
+        else
+          facts.push(
+            "Syntax check only. Keys remain unverified. No profile was installed. Compatibility, DNS, MTU and connectivity require separate lab tests.",
+          );
+        if (warnings.length) facts.push(...warnings);
+        profileMessage(
+          awg ? "AmneziaWG · Cannot apply" : "WireGuard · Preliminary check",
+          facts,
+        );
+        $("bindProfile").hidden = awg || warnings.length > 0 || connections().length >= 5;
+      }
+      function inspectProfile(raw) {
+        if (!secureProfile) return;
+        let looksLikeAWG = false, looksLikeVless = false;
+        try {
+          if (typeof raw !== "string" || bytes(raw) > 32768) throw Error("The profile exceeds 32768 bytes.");
+          if (!raw.trim()) throw Error("Add a synthetic test profile to check.");
+          looksLikeVless = /^vless:\/\//i.test(raw.trim());
+          if (looksLikeVless) inspectVless(raw.trim());
+          else {
+            const awgNames = new Set(Array.from(AWG_FIELDS, (k) => k.toLowerCase()));
+            looksLikeAWG = raw.split(/\r?\n/).some((line) => {
+              const m = line.match(/^\s*([a-z][a-z0-9]{0,40})\s*=/i);
+              return m && awgNames.has(m[1].toLowerCase());
+            });
+            inspectConf(raw);
+          }
+        } catch (err) {
+          profileMessage(looksLikeVless ? "Profile rejected · VLESS unavailable" :
+            looksLikeAWG ? "Profile rejected · AmneziaWG unavailable" : "Profile rejected",
+            [...(looksLikeVless ? ["This panel cannot create VLESS connections. You do not need to enter a URI or keys to check support."] :
+              looksLikeAWG ? ["AmneziaWG fields detected. Keep the extra fields and do not import this profile as standard WireGuard."] : []),
+              err.message, "Nothing was saved or sent."]);
+        }
+      }
+      $("bindProfile").onclick = () => {
+        clearProfile();
+        $("profileModal").close();
+        editor("connection", -1);
+      };
+      $("openProfile").onclick = () => {
+        if (!secureProfile) return;
+        clearProfile();
+        $("qrAvailability").textContent =
+          "Processed on this device only. Use a synthetic QR code in a PNG or JPEG up to 2 MiB.";
+        $("profileModal").showModal();
+      };
+      function clearProfile() {
+        profileSeq++;
+        retainedQR = false;
+        $("bindProfile").hidden = true;
+        $("qrCamera").value = "";
+        $("retainQR").checked = false;
+        $("reveal").checked = false;
+        $("profileText").classList.add("concealed");
+        $("profileText").value = "";
+        $("profileFile").value = "";
+        $("qrFile").value = "";
+        $("profileResult").replaceChildren();
+      }
+      $("closeProfile").onclick = () => {
+        clearProfile();
+        $("profileModal").close();
+      };
+      $("profileModal").addEventListener("close", clearProfile);
+      window.addEventListener("pagehide", clearProfile);
+      $("profileForm").onsubmit = (e) => {
+        e.preventDefault();
+        profileSeq++;
+        const raw = $("profileText").value;
+        $("profileText").value = "";
+        retainedQR = false;
+        inspectProfile(raw);
+      };
+      $("profileText").oninput = () => {
+        profileSeq++;
+        $("bindProfile").hidden = true;
+        $("profileResult").replaceChildren();
+      };
+      $("profileFile").onchange = async (e) => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file || !secureProfile) return;
+        $("profileText").value = "";
+        retainedQR = false;
+        const generation = ++profileSeq;
+        if (file.size > 32768) return profileMessage("Profile rejected", ["The file exceeds 32768 bytes."]);
+        profileMessage("Checking file…", ["Processing on this device."]);
+        try {
+          const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(await file.arrayBuffer());
+          if (generation === profileSeq) inspectProfile(text);
+        } catch {
+          if (generation === profileSeq)
+            profileMessage("Profile rejected", ["Could not read the file as valid UTF-8."]);
+        }
+      };
+      // Refuse large, animated and unrecognized images before bitmap allocation.
+      function imageSize(bytes) {
+        const data = new DataView(bytes);
+        if (
+          data.byteLength >= 33 &&
+          data.getUint32(0) === 0x89504e47 &&
+          data.getUint32(4) === 0x0d0a1a0a &&
+          data.getUint32(8) === 13 &&
+          data.getUint32(12) === 0x49484452
+        ) {
+          for (let p = 33; p + 12 <= data.byteLength; p += 12 + data.getUint32(p)) {
+            const type = data.getUint32(p + 4);
+            if (type === 0x6163544c || type === 0x49484452) throw Error();
+            if (type === 0x49444154) return [data.getUint32(16), data.getUint32(20), "image/png"];
+          }
+        }
+        if (data.byteLength >= 4 && data.getUint16(0) === 0xffd8) {
+          for (let p = 2; p + 9 < data.byteLength; ) {
+            if (data.getUint8(p++) !== 255) break;
+            while (data.getUint8(p) === 255) p++;
+            const tag = data.getUint8(p++),
+              n = data.getUint16(p);
+            if (n < 2 || p + n > data.byteLength || tag === 0xda || tag === 0xd9) break;
+            if (tag === 0xc0 || tag === 0xc2)
+              return [data.getUint16(p + 5), data.getUint16(p + 3), "image/jpeg"];
+            p += n;
+          }
+        }
+        throw Error();
+      }
+      async function scanQR(e) {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file || !secureProfile) return;
+        $("profileText").value = "";
+        retainedQR = false;
+        $("reveal").checked = false;
+        $("profileText").classList.add("concealed");
+        const generation = ++profileSeq;
+        if (file.size > 2 * 1024 * 1024)
+          return profileMessage("QR image rejected", ["The image exceeds 2 MiB."]);
+        profileMessage("Checking QR code…", ["Processing the image on this device."]);
+        let bitmap, ctx, pixels;
+        try {
+          const imageData = await file.arrayBuffer(),
+            [w, h, type] = imageSize(imageData);
+          if (!w || !h || w > 4096 || h > 4096 || w * h > 8000000) throw Error();
+          bitmap = await createImageBitmap(new Blob([imageData], { type }));
+          if (bitmap.width * bitmap.height !== w * h || generation !== profileSeq) return;
+          const canvas = document.createElement("canvas"),
+            scale = Math.min(1, 1440 / Math.max(w, h));
+          canvas.width = Math.round(bitmap.width * scale);
+          canvas.height = Math.round(bitmap.height * scale);
+          ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const text = globalThis.xt12ReadQR(pixels);
+          inspectProfile(text);
+          if ($("retainQR").checked && typeof text === "string" && bytes(text) <= 32768) {
+            $("profileText").value = text;
+            retainedQR = true;
+          }
+        } catch {
+          if (generation === profileSeq)
+            profileMessage("Could not read the QR code", [
+              "Use a single code in a PNG or JPEG up to 8 MP and 4096 pixels per side. You can also use a .conf file or paste text.",
+            ]);
+        } finally {
+          pixels?.data.fill(0);
+          if (ctx) ctx.canvas.width = 0;
+          bitmap?.close();
+        }
+      }
+      $("qrFile").onchange = scanQR;
+      $("qrCamera").onchange = scanQR;
+      $("retainQR").onchange = () => {
+        if (!$("retainQR").checked && retainedQR) {
+          $("profileText").value = "";
+          retainedQR = false;
+        }
+      };
+      $("cameraOption").hidden = !secureProfile || !window.isSecureContext || !("capture" in $("qrCamera"));
+      $("openProfile").disabled = !secureProfile;
+      if (!secureProfile) {
+        $("openProfile").textContent = "Check unavailable";
+        $("profileNote").textContent = "Key entry is disabled on the shared Merlin page. Use only synthetic profiles in a local copy of the panel.";
+      }
+      $("reveal").onchange = () => {
+        $("profileText").classList.toggle("concealed", !$("reveal").checked);
+      };
+      const explain = (code) =>
+        ({
+          disabled: "Extension disabled. Rules are stored but provide no protection.",
+          stored_config: "Rules file damaged or unavailable. Network state is unverified.",
+          state_drift: "Kernel state differs from the saved policy.",
+          dns_drift: "Could not confirm that DNS started with the required rules.",
+          set_full: "IP set full. Traffic to new addresses may go through the WAN.",
+          index_drift: "The route list changed. Isolate lab clients and check the sets.",
+          set_mismatch: "IP set parameters changed.",
+          read_only: "The panel is read-only.",
+          lan_ipv6: "The lab profile requires br0 as the main network with IPv6 inactive.",
+          qos_dualwan: "This profile is incompatible with QoS or Dual WAN.",
+          wg_settings: "Check NAT and AllowedIPs for the WireGuard client.",
+          director_active: "VPN Director rules are in use.",
+          dns_conflict: "DNS settings conflict with this mode. Check servers and dnsmasq options.",
+          dns_recovery: "Could not verify the block history. Check Core status and retry synchronization in the lab.",
+          dns_unconfirmed: "Core could not verify experimental DNS checks. Check the local lab resolver and extension status.",
+          dns_restart: "Could not restart DNS.",
+          dns_timeout: "DNS did not confirm the change.",
+          device_outside_lan: "The device address is outside the main LAN.",
+          device_group: "Check the device group name, ID and members.",
+          duplicate_device: "Duplicate address in the device group.",
+          device: "Check the private IPv4 address of the device.",
+          missing_device_group: "Device group not found.",
+          match_limit: "Only 96 matches are allowed after expanding device groups.",
+          dns_history: "Address retained in DNS history. WAN access is blocked for up to 4 hours. Repeat the query through the lab resolver.",
+          route_unavailable: "Could not determine the route.",
+          unexpected_egress: "The interface does not match the selected policy.",
+          set_readback: "Could not read the IP set.",
+          stale: "Status is out of date. Reload the page.",
+          set_limit: "Domain or match limit exceeded.",
+          dns_depth: "Each name supports up to 16 rule sets and up to 32 sets including history.",
+          restore_failed: "Network state is unverified.",
+          wan_route: "Could not verify the direct WAN route.",
+          static_route: "A static route falls outside the lab profile.",
+          route_conflict: "Conflict with an existing routing rule.",
+          mangle_conflict: "Conflicting firewall marks detected.",
+          foreign_chain: "An unrelated chain uses the extension’s name.",
+          firewall_changed: "Firewall rules changed during the operation.",
+          firewall_readback: "Could not verify firewall state.",
+          firmware: "Firmware does not match the lab profile.",
+          system_changed: "Network conditions changed during the operation.",
+          directory_sync: "The write may have completed without confirmation. Refresh status.",
+        })[code] || "Extension check failed. Refresh status.";
+      function fresh(s) {
+        const age = Date.now() / 1000 - s.time;
+        return Number.isFinite(age) && age >= 0 && age <= 120;
+      }
+      function canWrite(s) {
+        return (
+          (!uncertain || s !== info) &&
+          online &&
+          privatePanel &&
+          s?.owner === "xt12e-v1" &&
+          s.write === true &&
+          s.verified === true &&
+          !s.error &&
+          fresh(s)
+        );
+      }
+      function validateStatus(s) {
+        if (!s || typeof s.version !== "string" || s.version.length > 64 ||
+            !Number.isSafeInteger(s.time) || typeof s.verified !== "boolean")
+          throw Error("Could not get confirmation from the router.");
+        if (publicPanel) {
+          if (s.owner !== "xt12e-public-v1" ||
+              Object.keys(s).some((k) => !["owner", "version", "time", "verified"].includes(k)))
+            throw Error("Unexpected public status format. Reload the page and check the Core version.");
+          return s;
+        }
+        if (
+          s.owner !== "xt12e-v1" ||
+          typeof s.token !== "string" ||
+          !/^[a-f0-9]{32}$/.test(s.token) ||
+          typeof s.revision !== "string" ||
+          !/^[a-f0-9]{32}$/.test(s.revision) ||
+          typeof s.write !== "boolean" ||
+          typeof s.previous !== "boolean" ||
+          (s.previous && (typeof s.previousRevision !== "string" ||
+            !/^[a-f0-9]{32}$/.test(s.previousRevision) || s.previousRevision === s.revision)) ||
+          typeof s.error !== "string" ||
+          typeof s.receipt !== "string" ||
+          !s.config ||
+          !s.links ||
+          typeof s.links !== "object" ||
+          Array.isArray(s.links)
+        )
+          throw Error("Could not get confirmation from the router.");
+        for (const [k, v] of Object.entries(s.links))
+          if (
+            !isSlot(k) ||
+            !v ||
+            typeof v !== "object" ||
+            Array.isArray(v) ||
+            typeof v.configured !== "boolean" ||
+            typeof v.routes !== "boolean" ||
+            typeof v.handshake !== "boolean" ||
+            (v.probe !== undefined && !["up", "down", "pending"].includes(v.probe))
+          )
+            throw Error("Could not get confirmation from the router.");
+        validate(s.config);
+        return s;
+      }
+      async function parseResponse(r) {
+        if (!r.ok) throw Error("The secure handler is unavailable or rejected the request.");
+        const type = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+        if (type !== "application/json") throw Error("Unexpected router response.");
+        const text = await r.text();
+        if (bytes(text) > 65536) throw Error("The status response is too large.");
+        return validateStatus(readJSON(text));
+      }
+      async function read() {
+        const r = await fetch("/user/xt12e-status.json", {
+          cache: "no-store",
+          credentials: "same-origin",
+          redirect: "error",
+          signal: AbortSignal.timeout(12000),
+        });
+        return parseResponse(r);
+      }
+      async function request(action, s, body) {
+        if (!canWrite(s)) throw Error("Writes require HTTPS and a recent verified status.");
+        const requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+          b.toString(16).padStart(2, "0"),
+        ).join("");
+        const r = await fetch("/xt12e.cgi", {
+          method: "POST",
+          cache: "no-store",
+          credentials: "same-origin",
+          redirect: "error",
+          signal: AbortSignal.timeout(35000),
+          headers: {
+            "Content-Type": "application/json",
+            "X-XT12E-Token": s.token,
+            "If-Match": '"' + s.revision + '"',
+            "X-XT12E-Request": requestId,
+            "X-XT12E-Action": action,
+          },
+          body: JSON.stringify(body),
+        });
+        const result = await parseResponse(r);
+        if (result.receipt !== requestId)
+          throw Error("Operation unconfirmed. Refresh status before retrying.");
+        if (result.error) throw Error(explain(result.error));
+        if (!result.verified || !fresh(result)) throw Error("A recent status could not confirm the operation.");
+        return result;
+      }
+      async function prepare() {
+        const next = await read();
+        if (!info || next.revision !== info.revision)
+          throw Error(
+            "The configuration changed in another tab. Export the draft and refresh status.",
+          );
+        if (!canWrite(next))
+          throw Error(
+            next.error
+              ? explain(next.error)
+              : "Writes require HTTPS and a recent verified status.",
+          );
+        return next;
+      }
+      function expireSnapshot() {
+        if (!online || !info || busy || uncertain || fresh(info)) return;
+        $("verification").textContent =
+          "Snapshot expired. Refresh status before checking a route or applying changes.";
+        $("mode").textContent = "Read-only";
+        $("checkTime").textContent = "Snapshot expired";
+        $("routeAnswer").textContent = "";
+        status("Snapshot expired. Refresh status before applying changes.", true);
+        render();
+      }
+      document.addEventListener("visibilitychange", expireSnapshot);
+      function display(s, keepDraft = false) {
+        info = s;
+        $("checkTime").classList.add("connected");
+        uncertain = false;
+        clearTimeout(staleTimer);
+        if (fresh(s))
+          staleTimer = setTimeout(expireSnapshot, Math.max(1, (s.time + 120) * 1000 - Date.now() + 100));
+        $("checkTime").textContent = !fresh(s)
+          ? "Snapshot expired"
+          : "Snapshot at " + new Date(s.time * 1000).toLocaleTimeString("en");
+        if (!publicPanel) {
+          saved = clone(s.config);
+          if (!keepDraft) draft = clone(saved);
+        }
+        $("mode").textContent = canWrite(s) ? "Writes enabled" : "Read-only";
+        $("verification").textContent =
+          (s.verified && !s.error
+            ? fresh(s)
+              ? "State verified at the time of this snapshot"
+              : "Snapshot expired"
+            : "State unverified") +
+          " · " +
+          new Date(s.time * 1000).toLocaleString("en") +
+          " · " +
+          s.version +
+          ". " +
+          (canWrite(s)
+            ? "The secure lab handler is available."
+            : "You can export JSON. Writes are unavailable.");
+        status(
+          s.error
+            ? explain(s.error)
+            : !s.verified || !fresh(s)
+              ? "Status is unverified or out of date. Refresh it before continuing."
+              : publicPanel
+                ? "Only Core status is visible. You can create a separate draft here. Router rules are hidden."
+                : canWrite(s)
+                ? "Status received. Site reachability requires a separate check."
+                : "Read-only. You can edit and export a draft.",
+          !!s.error || !s.verified || !fresh(s),
+        );
+        render();
+      }
+      function pending(value) {
+        busy = value;
+        document
+          .querySelectorAll("nav,main > section,#undo")
+          .forEach((el) => (el.inert = value));
+        render();
+        if (!value) expireSnapshot();
+      }
+      function failed(e) {
+        uncertain = true;
+        $("mode").textContent = "Unconfirmed";
+        $("checkTime").textContent = "Refresh status";
+        $("verification").textContent = "The last operation is unconfirmed. Refresh status.";
+        status(
+          e instanceof TypeError || e instanceof SyntaxError
+            ? "No usable router response. Check the Merlin session."
+            : e.message,
+          true,
+        );
+      }
+      function wanRisk() {
+        // An unchanged reference can lose protected clients or let new
+        // clients and destinations use an existing direct exception.
+        const prior = wire(saved), next = wire(draft);
+        const covers = (a, r, b, d) => {
+          const clients = sources(b, d), names = new Set(targets(d, b));
+          return sources(a, r).every((ip) => clients.includes(ip)) && targets(r, a).every((name) => names.has(name));
+        };
+        return (
+          prior.rules.some(
+            (r) =>
+              r.enabled &&
+              r.via !== "wan" &&
+              r.fallback === "block" &&
+              !next.rules.some(
+                (d) =>
+                  d.enabled &&
+                  d.id === r.id &&
+                  d.target === r.target &&
+                  d.source === r.source &&
+                  covers(saved, r, draft, d) &&
+                  d.priority === r.priority &&
+                  d.via !== "wan" &&
+                  d.fallback === "block",
+              ),
+          ) ||
+          next.rules.some(
+            (d) =>
+              d.enabled &&
+              (d.via === "wan" || d.fallback === "wan") &&
+              !prior.rules.some((r) => r.id === d.id && JSON.stringify(r) === JSON.stringify(d) && covers(draft, d, saved, r)),
+          )
+        );
+      }
+      async function update(save, initial = false) {
+        if (busy) return;
+        if (save && !canWrite(info)) {
+          status("Refresh status before applying changes.", true);
+          return;
+        }
+        const shrunk = saved.groups.some((g) =>
+          g.domains.some((d) => !draft.groups.find((x) => x.id === g.id)?.domains.includes(d)),
+        );
+        if (
+          save &&
+          !confirm(
+            "Apply changes in the lab? This may affect internet access for clients." + dnsChange(saved, draft) +
+              (wanRisk() ? " Changing protection or exceptions may allow direct WAN access." : "") +
+              (shrunk
+                ? " Traffic for removed names may stay on the WAN. Recheck DNS and routes even for retained names."
+                : ""),
+          )
+        )
+          return;
+        pending(true);
+        status("Waiting for confirmation…");
+        try {
+          let s;
+          if (save) {
+            const current = await prepare(),
+              wanted = json(validate(clone(draft)));
+            s = await request("save", current, JSON.parse(wanted));
+            if (json(s.config) !== wanted)
+              throw Error("A different configuration was confirmed. Export the draft and refresh status.");
+          } else s = await read();
+          const keep = publicPanel || (!save && !initial && !same() && info && info.revision === s.revision);
+          if (
+            !save &&
+            !initial &&
+            !same() &&
+            !keep &&
+            !confirm("Configuration changed. Replace the unsaved draft?")
+          ) {
+            failed(Error("Draft retained. Export it before refreshing."));
+            return;
+          }
+          display(s, keep);
+          $("routeAnswer").textContent = "";
+        } catch (e) {
+          failed(e);
+        } finally {
+          pending(false);
+        }
+      }
+      $("apply").onclick = () => update(true);
+      $("refresh").onclick = () => update(false);
+      $("refreshLinks").onclick = () => update(false);
+      $("rollback").onclick = async () => {
+        if (busy || !canWrite(info) || info.previous !== true) return;
+        if (
+          !confirm(
+            "Restore the previous configuration? A rollback may allow direct WAN access and turn experimental DNS checks on or off." +
+              (!same() ? " Your unsaved draft will be lost." : ""),
+          )
+        )
+          return;
+        pending(true);
+        status("Waiting for rollback confirmation…");
+        try {
+          const current = await prepare();
+          if (!current.previous || current.previousRevision !== info.previousRevision)
+            throw Error("The previous configuration is unavailable.");
+          const s = await request("rollback", current, {});
+          if (s.revision !== current.previousRevision)
+            throw Error("Unexpected rules revision. Rollback unconfirmed. Export the draft and refresh status.");
+          display(s);
+          $("routeAnswer").textContent = "";
+          status("Rollback confirmed. Site reachability requires a separate check." +
+            (!!current.config.checkedDNS !== !!s.config.checkedDNS
+              ? " Experimental DNS checks are " + (s.config.checkedDNS ? "enabled." : "disabled.") : ""));
+        } catch (e) {
+          failed(e);
+        } finally {
+          pending(false);
+        }
+      };
+      $("routeForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (busy || !canWrite(info)) return;
+        const source = $("routeSource").value.trim(),
+          target = $("routeTarget").value.trim();
+        if (!privateIP(source) || !ipv4(target) || !address(target)) {
+          $("routeAnswer").textContent = "Enter a private IPv4 address for the device and a public IPv4 address for the destination.";
+          return;
+        }
+        $("routeAnswer").textContent = "Waiting for confirmation…";
+        pending(true);
+        try {
+          const current = await prepare(),
+            s = await request("route", current, { source, target });
+          if (s.revision !== current.revision) throw Error("The configuration changed during the check.");
+          const match =
+            typeof s.route === "string" &&
+            s.route.match(
+              /^rule=(-|[a-zA-Z0-9][a-zA-Z0-9_-]{0,23}) policy=([a-zA-Z0-9][a-zA-Z0-9_-]{0,23}) fib=([a-zA-Z0-9_.:-]{1,32})$/,
+            );
+          if (!match) throw Error("Could not verify the route result.");
+          display(s, true);
+          $("routeAnswer").textContent =
+            "Applied policy: " +
+            (match[1] === "-" ? "no matching rule" : match[1]) +
+            " · " +
+            viaName(match[2], saved) +
+            " · FIB interface: " +
+            match[3] +
+            ". " + (!same() ? "The unapplied draft is excluded. " : "") +
+            "This check does not verify packet delivery.";
+        } catch (err) {
+          $("routeAnswer").textContent = "Route unverified.";
+          failed(err);
+        } finally {
+          pending(false);
+        }
+      };
+      if (publicPanel) {
+        for (const id of ["apply", "routeForm", "rollback"]) $(id).hidden = true;
+      }
+      if (online) {
+        render();
+        update(false, true);
+      } else {
+        document.querySelectorAll("[data-online]").forEach((el) => (el.hidden = true));
+        render();
+        status("No router connected. You can save changes as a JSON file.");
+      }
+    </script>
+  </body>
+</html>
